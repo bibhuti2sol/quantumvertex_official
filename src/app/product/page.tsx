@@ -237,7 +237,7 @@ export default function ProductPage() {
                 <li>Click <strong>Login</strong> on the top navigation header.</li>
                 <li>Input the following standard administrative/manager credentials:
                   <ul>
-                    <li><code>Email Address:</code> joy@yopmail.com</li>
+                    <li><code>Email Address:</code> test@xxx.mail.com</li>
                     <li><code>Password:</code> tesXXXXX</li>
                   </ul>
                 </li>
