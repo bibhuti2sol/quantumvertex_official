@@ -1,0 +1,2801 @@
+From 28574d8075a3f1864c1f1ea5e8e35e83cbaeb1ef Mon Sep 17 00:00:00 2001
+From: Claude <you@example.com>
+Date: Sun, 20 Dec 2026 15:21:07 +0000
+Subject: [PATCH 1/3] Restyle site with lavender theme: gradient background,
+ pill nav/buttons, frosted cards
+
+---
+ src/app/home-page/components/AboutSection.tsx |  18 +-
+ .../components/AchievementsSection.tsx        |  10 +-
+ .../home-page/components/ContactSection.tsx   |  24 +-
+ .../home-page/components/FoundersSection.tsx  |  16 +-
+ src/app/home-page/components/HeroSection.tsx  |  36 +-
+ .../home-page/components/PartnersSection.tsx  |   4 +-
+ .../home-page/components/ServicesSection.tsx  |  12 +-
+ .../components/TestimonialsSection.tsx        |  84 ++---
+ src/app/layout.tsx                            |   2 +-
+ src/app/product/page.tsx                      | 172 ++++-----
+ src/components/ActionableFlow.tsx             |  30 +-
+ src/components/Footer.tsx                     |  20 +-
+ src/components/Header.tsx                     |  20 +-
+ src/components/InteractiveChart.tsx           |  28 +-
+ src/components/ProductLogo.tsx                |   4 +-
+ src/styles/tailwind.css                       | 339 ++++++++++++++----
+ tailwind.config.js                            |  44 +--
+ 17 files changed, 541 insertions(+), 322 deletions(-)
+
+diff --git a/src/app/home-page/components/AboutSection.tsx b/src/app/home-page/components/AboutSection.tsx
+index 71d4f9b..08f7be0 100644
+--- a/src/app/home-page/components/AboutSection.tsx
++++ b/src/app/home-page/components/AboutSection.tsx
+@@ -7,8 +7,8 @@ import Icon from "@/components/ui/AppIcon";
+ const stats = [
+ { value: "500+", label: "Happy Clients", icon: "UserGroupIcon", color: "var(--accent-cyan)" },
+ { value: "10+", label: "Awards Won", icon: "TrophyIcon", color: "var(--accent-amber)" },
+-{ value: "10+", label: "Projects Completed", icon: "CheckBadgeIcon", color: "#a78bfa" },
+-{ value: "98%", label: "Client Satisfaction", icon: "HeartIcon", color: "#34d399" }];
++{ value: "10+", label: "Projects Completed", icon: "CheckBadgeIcon", color: "#A67BE6" },
++{ value: "98%", label: "Client Satisfaction", icon: "HeartIcon", color: "#A67BE6" }];
+ 
+ 
+ export default function AboutSection() {
+@@ -67,23 +67,23 @@ export default function AboutSection() {
+               <div
+                 className="absolute inset-0"
+                 style={{
+-                  background: "linear-gradient(to top, rgba(8,12,24,0.8) 0%, transparent 60%)"
++                  background: "linear-gradient(to top, rgba(216,210,234,0.8) 0%, transparent 60%)"
+                 }} />
+               
+               {/* Badge on image */}
+               <div
+                 className="absolute bottom-6 left-6 right-6 glass-card rounded-2xl p-4"
+-                style={{ background: "rgba(8,12,24,0.85)" }}>
++                style={{ background: "rgba(216,210,234,0.85)" }}>
+                 
+                 <div className="flex items-center gap-3">
+                   <div
+                     className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
+-                    style={{ background: "rgba(0,212,255,0.15)" }}>
++                    style={{ background: "rgba(138,87,214,0.15)" }}>
+                     
+                     <Icon name="BuildingOffice2Icon" size={20} style={{ color: "var(--accent-cyan)" } as React.CSSProperties} />
+                   </div>
+                   <div>
+-                    <div className="font-jakarta font-700 text-sm text-white" style={{ fontWeight: 700 }}>
++                    <div className="font-jakarta font-700 text-sm text-[#2A2144]" style={{ fontWeight: 700 }}>
+                       Headquartered in Bangalore
+                     </div>
+                     <div className="text-xs" style={{ color: "var(--text-secondary)" }}>
+@@ -98,8 +98,8 @@ export default function AboutSection() {
+             <div
+               className="absolute -top-4 -right-4 w-24 h-24 rounded-2xl"
+               style={{
+-                background: "linear-gradient(135deg, rgba(0,212,255,0.15), rgba(124,58,237,0.15))",
+-                border: "1px solid rgba(0,212,255,0.2)",
++                background: "linear-gradient(135deg, rgba(138,87,214,0.15), rgba(109,63,191,0.15))",
++                border: "1px solid rgba(138,87,214,0.2)",
+                 zIndex: -1
+               }} />
+             
+@@ -138,7 +138,7 @@ export default function AboutSection() {
+               <div
+                 key={item.text}
+                 className="flex items-center gap-3 p-3 rounded-xl"
+-                style={{ background: "rgba(0,212,255,0.05)", border: "1px solid rgba(0,212,255,0.1)" }}>
++                style={{ background: "rgba(138,87,214,0.05)", border: "1px solid rgba(138,87,214,0.1)" }}>
+                 
+                   <Icon
+                   name={item.icon as any}
+diff --git a/src/app/home-page/components/AchievementsSection.tsx b/src/app/home-page/components/AchievementsSection.tsx
+index e9e2b50..539af40 100644
+--- a/src/app/home-page/components/AchievementsSection.tsx
++++ b/src/app/home-page/components/AchievementsSection.tsx
+@@ -8,8 +8,8 @@ const achievements = [
+   {
+     type: "delivered",
+     badge: "Delivered",
+-    badgeColor: "#22c55e",
+-    badgeBg: "rgba(34,197,94,0.12)",
++    badgeColor: "#9966E0",
++    badgeBg: "rgba(153,102,224,0.12)",
+     title: "Automobile Servicing Solution",
+     client: "Jogamaya Motors",
+     description:
+@@ -17,14 +17,14 @@ const achievements = [
+     link: "https://www.jogamaya.co.in/",
+     linkLabel: "Visit Jogamaya Motors",
+     icon: "WrenchScrewdriverIcon",
+-    accentColor: "#22c55e",
++    accentColor: "#9966E0",
+     highlights: ["Service Booking", "Customer Portal", "Real-time Tracking", "Analytics Dashboard"],
+   },
+   {
+     type: "current",
+     badge: "In Progress",
+     badgeColor: "var(--accent-cyan)",
+-    badgeBg: "rgba(0,212,255,0.12)",
++    badgeBg: "rgba(138,87,214,0.12)",
+     title: "Centralized Logistics Application",
+     client: "North Express",
+     description:
+@@ -139,7 +139,7 @@ export default function AchievementsSection() {
+ 
+                 {/* Title */}
+                 <h3
+-                  className="font-jakarta font-700 text-xl mb-3 text-white"
++                  className="font-jakarta font-700 text-xl mb-3 text-[#2A2144]"
+                   style={{ fontWeight: 700 }}
+                 >
+                   {item.title}
+diff --git a/src/app/home-page/components/ContactSection.tsx b/src/app/home-page/components/ContactSection.tsx
+index 21d979e..d48b722 100644
+--- a/src/app/home-page/components/ContactSection.tsx
++++ b/src/app/home-page/components/ContactSection.tsx
+@@ -23,7 +23,7 @@ const contactInfo = [
+     label: "Email",
+     value: "support@qvs.co.in",
+     href: "mailto:support@qvs.co.in",
+-    color: "#a78bfa",
++    color: "#A67BE6",
+   },
+ ];
+ 
+@@ -121,7 +121,7 @@ export default function ContactSection() {
+               }}
+             >
+               <h3
+-                className="font-jakarta font-700 text-xl text-white mb-6"
++                className="font-jakarta font-700 text-xl text-[#2A2144] mb-6"
+                 style={{ fontWeight: 700 }}
+               >
+                 Send Us a Message
+@@ -133,12 +133,12 @@ export default function ContactSection() {
+                 >
+                   <div
+                     className="w-16 h-16 rounded-2xl flex items-center justify-center"
+-                    style={{ background: "rgba(34,197,94,0.15)" }}
++                    style={{ background: "rgba(153,102,224,0.15)" }}
+                   >
+-                    <Icon name="CheckBadgeIcon" size={32} style={{ color: "#22c55e" } as React.CSSProperties} />
++                    <Icon name="CheckBadgeIcon" size={32} style={{ color: "#9966E0" } as React.CSSProperties} />
+                   </div>
+                   <h4
+-                    className="font-jakarta font-700 text-xl text-white"
++                    className="font-jakarta font-700 text-xl text-[#2A2144]"
+                     style={{ fontWeight: 700 }}
+                   >
+                     Message Sent!
+@@ -246,7 +246,7 @@ export default function ContactSection() {
+                         <span
+                           className="w-4 h-4 border-2 border-t-transparent rounded-full"
+                           style={{
+-                            borderColor: "rgba(8,12,24,0.4)",
++                            borderColor: "rgba(216,210,234,0.4)",
+                             borderTopColor: "transparent",
+                             animation: "spinSlow 0.8s linear infinite",
+                           }}
+@@ -276,7 +276,7 @@ export default function ContactSection() {
+               }}
+             >
+               <h3
+-                className="font-jakarta font-700 text-lg text-white mb-6"
++                className="font-jakarta font-700 text-lg text-[#2A2144] mb-6"
+                 style={{ fontWeight: 700 }}
+               >
+                 Contact Information
+@@ -333,7 +333,7 @@ export default function ContactSection() {
+               <div className="flex items-center gap-3 mb-5">
+                 <Icon name="ClockIcon" size={18} style={{ color: "var(--accent-amber)" } as React.CSSProperties} />
+                 <h3
+-                  className="font-jakarta font-700 text-lg text-white"
++                  className="font-jakarta font-700 text-lg text-[#2A2144]"
+                   style={{ fontWeight: 700 }}
+                 >
+                   Business Hours
+@@ -367,18 +367,18 @@ export default function ContactSection() {
+             <div
+               className="rounded-3xl p-6 text-center"
+               style={{
+-                background: "linear-gradient(135deg, rgba(0,212,255,0.08), rgba(124,58,237,0.08))",
+-                border: "1px solid rgba(0,212,255,0.2)",
++                background: "linear-gradient(135deg, rgba(138,87,214,0.08), rgba(109,63,191,0.08))",
++                border: "1px solid rgba(138,87,214,0.2)",
+               }}
+             >
+               <div
+                 className="w-12 h-12 rounded-2xl flex items-center justify-center mx-auto mb-4"
+-                style={{ background: "rgba(0,212,255,0.15)" }}
++                style={{ background: "rgba(138,87,214,0.15)" }}
+               >
+                 <Icon name="BoltIcon" size={22} style={{ color: "var(--accent-cyan)" } as React.CSSProperties} />
+               </div>
+               <h4
+-                className="font-jakarta font-700 text-base text-white mb-2"
++                className="font-jakarta font-700 text-base text-[#2A2144] mb-2"
+                 style={{ fontWeight: 700 }}
+               >
+                 Need a Quick Response?
+diff --git a/src/app/home-page/components/FoundersSection.tsx b/src/app/home-page/components/FoundersSection.tsx
+index 08221bd..d501585 100644
+--- a/src/app/home-page/components/FoundersSection.tsx
++++ b/src/app/home-page/components/FoundersSection.tsx
+@@ -8,7 +8,7 @@ const founders = [
+     name: "Bibhuti Bhusan",
+     role: "Co-Founder & CTO",
+     initials: "BB",
+-    gradient: "linear-gradient(135deg, #00D4FF, #7C3AED)",
++    gradient: "linear-gradient(135deg, #8A57D6, #6D3FBF)",
+     bio: "Visionary technologist driving product innovation and engineering excellence at Quantum Vertex Solutions.",
+     expertise: ["System Architecture", "Cloud Infrastructure", "R&D Strategy"],
+     icon: "CpuChipIcon",
+@@ -18,7 +18,7 @@ const founders = [
+     name: "Vikash Gupta",
+     role: "Co-Founder, Engineering Head & CFO",
+     initials: "VG",
+-    gradient: "linear-gradient(135deg, #F59E0B, #EF4444)",
++    gradient: "linear-gradient(135deg, #A67BE6, #D14B6A)",
+     bio: "Bridging technical excellence with financial acumen to build a sustainable, high-growth IT company.",
+     expertise: ["Engineering Leadership", "Financial Strategy", "Team Scaling"],
+     icon: "BriefcaseIcon",
+@@ -28,11 +28,11 @@ const founders = [
+     name: "Shailesh Jha",
+     role: "Co-Founder & Delivery Head",
+     initials: "SJ",
+-    gradient: "linear-gradient(135deg, #a78bfa, #34d399)",
++    gradient: "linear-gradient(135deg, #A67BE6, #A67BE6)",
+     bio: "Ensuring every project is delivered on time, on budget, and beyond client expectations.",
+     expertise: ["Project Delivery", "Client Relations", "Quality Assurance"],
+     icon: "RocketLaunchIcon",
+-    iconColor: "#a78bfa",
++    iconColor: "#A67BE6",
+   },
+ ];
+ 
+@@ -105,7 +105,7 @@ export default function FoundersSection() {
+ 
+               {/* Info */}
+               <h3
+-                className="font-jakarta font-700 text-lg text-white mb-1"
++                className="font-jakarta font-700 text-lg text-[#2A2144] mb-1"
+                 style={{ fontWeight: 700 }}
+               >
+                 {founder.name}
+@@ -113,9 +113,9 @@ export default function FoundersSection() {
+               <div
+                 className="text-xs font-500 mb-4 px-3 py-1 rounded-full w-fit"
+                 style={{
+-                  background: "rgba(0,212,255,0.08)",
++                  background: "rgba(138,87,214,0.08)",
+                   color: "var(--accent-cyan)",
+-                  border: "1px solid rgba(0,212,255,0.2)",
++                  border: "1px solid rgba(138,87,214,0.2)",
+                   fontWeight: 500,
+                 }}
+               >
+@@ -133,7 +133,7 @@ export default function FoundersSection() {
+                     key={skill}
+                     className="text-xs px-2.5 py-1 rounded-full"
+                     style={{
+-                      background: "rgba(255,255,255,0.05)",
++                      background: "rgba(42,33,68,0.05)",
+                       color: "var(--text-secondary)",
+                       border: "1px solid var(--border-subtle)",
+                     }}
+diff --git a/src/app/home-page/components/HeroSection.tsx b/src/app/home-page/components/HeroSection.tsx
+index dc945df..9ab13a7 100644
+--- a/src/app/home-page/components/HeroSection.tsx
++++ b/src/app/home-page/components/HeroSection.tsx
+@@ -51,7 +51,7 @@ export default function HeroSection() {
+       <div
+         className="absolute inset-0 pointer-events-none"
+         style={{
+-          backgroundImage: `linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px)`,
++          backgroundImage: `linear-gradient(rgba(138,87,214,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(138,87,214,0.03) 1px, transparent 1px)`,
+           backgroundSize: "60px 60px"
+         }} />
+       
+@@ -151,8 +151,8 @@ export default function HeroSection() {
+                 left: "60px",
+                 right: "0",
+                 bottom: "20px",
+-                border: "1px solid rgba(0,212,255,0.15)",
+-                boxShadow: "0 32px 80px rgba(0,0,0,0.5), 0 0 60px rgba(0,212,255,0.08)"
++                border: "1px solid rgba(138,87,214,0.15)",
++                boxShadow: "0 32px 80px rgba(0,0,0,0.5), 0 0 60px rgba(138,87,214,0.08)"
+               }}>
+               
+               <AppImage
+@@ -167,7 +167,7 @@ export default function HeroSection() {
+               <div
+                 className="absolute inset-0"
+                 style={{
+-                  background: "linear-gradient(135deg, rgba(8,12,24,0.6) 0%, transparent 60%, rgba(8,12,24,0.4) 100%)"
++                  background: "linear-gradient(135deg, rgba(216,210,234,0.6) 0%, transparent 60%, rgba(216,210,234,0.4) 100%)"
+                 }} />
+               
+             </div>
+@@ -186,11 +186,11 @@ export default function HeroSection() {
+               <div className="flex items-center gap-3 mb-4">
+                 <div
+                   className="w-8 h-8 rounded-lg flex items-center justify-center"
+-                  style={{ background: "rgba(0,212,255,0.15)" }}>
++                  style={{ background: "rgba(138,87,214,0.15)" }}>
+                   
+                   <Icon name="CodeBracketIcon" size={16} style={{ color: "var(--accent-cyan)" } as React.CSSProperties} />
+                 </div>
+-                <span className="text-xs font-jakarta font-600 text-white" style={{ fontWeight: 600 }}>
++                <span className="text-xs font-jakarta font-600 text-[#2A2144]" style={{ fontWeight: 600 }}>
+                   Tech Stack
+                 </span>
+               </div>
+@@ -200,9 +200,9 @@ export default function HeroSection() {
+                   key={tech}
+                   className="text-[10px] px-2 py-1 rounded-full"
+                   style={{
+-                    background: "rgba(0,212,255,0.1)",
++                    background: "rgba(138,87,214,0.1)",
+                     color: "var(--accent-cyan)",
+-                    border: "1px solid rgba(0,212,255,0.2)",
++                    border: "1px solid rgba(138,87,214,0.2)",
+                     fontWeight: 500
+                   }}>
+                   
+@@ -224,15 +224,15 @@ export default function HeroSection() {
+               }}>
+               
+               <div className="flex items-center justify-between mb-4">
+-                <span className="text-xs font-jakarta font-600 text-white" style={{ fontWeight: 600 }}>
++                <span className="text-xs font-jakarta font-600 text-[#2A2144]" style={{ fontWeight: 600 }}>
+                   Active Projects
+                 </span>
+                 <span
+                   className="text-[10px] px-2 py-0.5 rounded-full"
+                   style={{
+-                    background: "rgba(34,197,94,0.15)",
+-                    color: "#22c55e",
+-                    border: "1px solid rgba(34,197,94,0.3)"
++                    background: "rgba(153,102,224,0.15)",
++                    color: "#9966E0",
++                    border: "1px solid rgba(153,102,224,0.3)"
+                   }}>
+                   
+                   Live
+@@ -240,7 +240,7 @@ export default function HeroSection() {
+               </div>
+               {[
+               { name: "North Express App", progress: 72, color: "var(--accent-cyan)" },
+-              { name: "Jogamaya Motors", progress: 100, color: "#22c55e" }].
++              { name: "Jogamaya Motors", progress: 100, color: "#9966E0" }].
+               map((proj) =>
+               <div key={proj.name} className="mb-2 last:mb-0">
+                   <div className="flex justify-between items-center mb-1">
+@@ -253,7 +253,7 @@ export default function HeroSection() {
+                   </div>
+                   <div
+                   className="h-1.5 rounded-full overflow-hidden"
+-                  style={{ background: "rgba(255,255,255,0.08)" }}>
++                  style={{ background: "rgba(42,33,68,0.08)" }}>
+                   
+                     <div
+                     className="h-full rounded-full"
+@@ -278,7 +278,7 @@ export default function HeroSection() {
+               
+               <div
+                 className="w-10 h-10 rounded-xl flex items-center justify-center mb-3"
+-                style={{ background: "rgba(245,158,11,0.15)" }}>
++                style={{ background: "rgba(166,123,230,0.15)" }}>
+                 
+                 <Icon name="StarIcon" size={20} variant="solid" style={{ color: "var(--accent-amber)" } as React.CSSProperties} />
+               </div>
+@@ -286,7 +286,7 @@ export default function HeroSection() {
+                 className="font-jakarta font-800 text-2xl mb-0.5"
+                 style={{ fontWeight: 800, color: "var(--text-primary)" }}>
+                 
+-                4.9<span className="text-sm text-white/40">/5</span>
++                4.9<span className="text-sm text-[#2A2144]/40">/5</span>
+               </div>
+               <div className="text-xs" style={{ color: "var(--text-secondary)" }}>
+                 Client Rating
+@@ -298,7 +298,7 @@ export default function HeroSection() {
+                   name="StarIcon"
+                   size={10}
+                   variant="solid"
+-                  style={{ color: s <= 4 ? "var(--accent-amber)" : "rgba(245,158,11,0.4)" } as React.CSSProperties} />
++                  style={{ color: s <= 4 ? "var(--accent-amber)" : "rgba(166,123,230,0.4)" } as React.CSSProperties} />
+ 
+                 )}
+               </div>
+@@ -317,7 +317,7 @@ export default function HeroSection() {
+         </span>
+         <div
+           className="w-5 h-8 rounded-full border flex items-start justify-center pt-1.5"
+-          style={{ borderColor: "rgba(255,255,255,0.15)" }}>
++          style={{ borderColor: "rgba(42,33,68,0.15)" }}>
+           
+           <div
+             className="w-1 h-2 rounded-full"
+diff --git a/src/app/home-page/components/PartnersSection.tsx b/src/app/home-page/components/PartnersSection.tsx
+index f0914ef..a350860 100644
+--- a/src/app/home-page/components/PartnersSection.tsx
++++ b/src/app/home-page/components/PartnersSection.tsx
+@@ -159,7 +159,7 @@ export default function PartnersSection() {
+                 <div key={benefit.text} className="flex items-center gap-3">
+                     <div
+                     className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
+-                    style={{ background: "rgba(0,212,255,0.1)" }}>
++                    style={{ background: "rgba(138,87,214,0.1)" }}>
+                     
+                       <Icon
+                       name={benefit.icon as any}
+@@ -204,7 +204,7 @@ export default function PartnersSection() {
+               {/* Floating stat */}
+               <div
+                 className="absolute bottom-8 right-8 glass-card rounded-2xl p-5 text-center"
+-                style={{ background: "rgba(8,12,24,0.85)" }}>
++                style={{ background: "rgba(216,210,234,0.85)" }}>
+                 
+                 <div
+                   className="font-jakarta font-800 text-3xl mb-1"
+diff --git a/src/app/home-page/components/ServicesSection.tsx b/src/app/home-page/components/ServicesSection.tsx
+index 60dfe13..6301617 100644
+--- a/src/app/home-page/components/ServicesSection.tsx
++++ b/src/app/home-page/components/ServicesSection.tsx
+@@ -22,7 +22,7 @@ const services = [
+   image: "https://img.rocket.new/generatedImages/rocket_gen_img_1cb404be8-1772094040226.png",
+   alt: "Cloud computing network infrastructure visualization with interconnected nodes",
+   icon: "CloudIcon",
+-  color: "#38BDF8",
++  color: "#A67BE6",
+   tags: ["AWS", "Azure", "GCP", "DevOps"]
+ },
+ {
+@@ -32,7 +32,7 @@ const services = [
+   image: "https://img.rocket.new/generatedImages/rocket_gen_img_17f1bcdf4-1772611888038.png",
+   alt: "Digital security lock and data protection technology visualization",
+   icon: "ShieldCheckIcon",
+-  color: "#34d399",
++  color: "#A67BE6",
+   tags: ["Penetration Testing", "SOC", "Compliance"]
+ },
+ {
+@@ -52,7 +52,7 @@ const services = [
+   image: "https://img.rocket.new/generatedImages/rocket_gen_img_173cbd5eb-1772611887120.png",
+   alt: "Mobile app development process showing smartphone screens and development tools",
+   icon: "DevicePhoneMobileIcon",
+-  color: "#a78bfa",
++  color: "#A67BE6",
+   tags: ["Flutter", "React Native", "iOS", "Android"]
+ },
+ {
+@@ -62,7 +62,7 @@ const services = [
+   image: "https://img.rocket.new/generatedImages/rocket_gen_img_15163fc1c-1772281251799.png",
+   alt: "Artificial intelligence and machine learning neural network visualization",
+   icon: "CpuChipIcon",
+-  color: "#f472b6",
++  color: "#A67BE6",
+   tags: ["TensorFlow", "PyTorch", "NLP", "Computer Vision"]
+ }];
+ 
+@@ -152,7 +152,7 @@ export default function ServicesSection() {
+                 <div
+                 className="absolute top-4 left-4 w-10 h-10 rounded-xl flex items-center justify-center"
+                 style={{
+-                  background: "rgba(8,12,24,0.8)",
++                  background: "rgba(216,210,234,0.8)",
+                   border: `1px solid ${service.color}40`,
+                   backdropFilter: "blur(8px)"
+                 }}>
+@@ -168,7 +168,7 @@ export default function ServicesSection() {
+               {/* Content */}
+               <div className="p-6 sm:p-7">
+                 <h3
+-                className="font-jakarta font-700 text-lg mb-2 text-white"
++                className="font-jakarta font-700 text-lg mb-2 text-[#2A2144]"
+                 style={{ fontWeight: 700 }}>
+                 
+                   {service.title}
+diff --git a/src/app/home-page/components/TestimonialsSection.tsx b/src/app/home-page/components/TestimonialsSection.tsx
+index 45c00b5..5bc9349 100644
+--- a/src/app/home-page/components/TestimonialsSection.tsx
++++ b/src/app/home-page/components/TestimonialsSection.tsx
+@@ -23,13 +23,13 @@ const testimonials: Testimonial[] = [
+     title: "",
+     company: "",
+     initials: "RS",
+-    accentColor: "#00e5ff",
+-    bgColor: "rgba(0,229,255,0.15)",
++    accentColor: "#8A57D6",
++    bgColor: "rgba(138,87,214,0.15)",
+     quote:
+       "Quantum Vertex Solutions transformed our legacy infrastructure into a cloud-native platform in just 3 months. Their team's technical depth is unmatched — we saw a 40% reduction in operational costs immediately.",
+     rating: 5,
+     companyInitials: "NT",
+-    companyColor: "#00e5ff",
++    companyColor: "#8A57D6",
+   },
+   {
+     id: 2,
+@@ -37,13 +37,13 @@ const testimonials: Testimonial[] = [
+     title: "",
+     company: "",
+     initials: "PM",
+-    accentColor: "#f59e0b",
+-    bgColor: "rgba(245,158,11,0.15)",
++    accentColor: "#A67BE6",
++    bgColor: "rgba(166,123,230,0.15)",
+     quote:
+       "The AI/ML pipeline QVS built for our fraud detection system processes 2M+ transactions daily with 99.7% accuracy. They didn't just deliver code — they delivered a competitive advantage.",
+     rating: 5,
+     companyInitials: "FE",
+-    companyColor: "#f59e0b",
++    companyColor: "#A67BE6",
+   },
+   {
+     id: 3,
+@@ -51,13 +51,13 @@ const testimonials: Testimonial[] = [
+     title: "",
+     company: "",
+     initials: "AK",
+-    accentColor: "#a78bfa",
+-    bgColor: "rgba(167,139,250,0.15)",
++    accentColor: "#A67BE6",
++    bgColor: "rgba(166,123,230,0.15)",
+     quote:
+       "From concept to deployment in 8 weeks — QVS built our entire logistics platform from scratch. The real-time tracking and route optimization alone saved our clients 25% in delivery costs.",
+     rating: 5,
+     companyInitials: "SL",
+-    companyColor: "#a78bfa",
++    companyColor: "#A67BE6",
+   },
+   {
+     id: 4,
+@@ -65,13 +65,13 @@ const testimonials: Testimonial[] = [
+     title: "",
+     company: "",
+     initials: "SI",
+-    accentColor: "#34d399",
+-    bgColor: "rgba(52,211,153,0.15)",
++    accentColor: "#A67BE6",
++    bgColor: "rgba(166,123,230,0.15)",
+     quote:
+       "QVS delivered a HIPAA-compliant telemedicine platform that now serves 50,000+ patients monthly. Their security-first approach and attention to compliance gave us complete confidence.",
+     rating: 5,
+     companyInitials: "MC",
+-    companyColor: "#34d399",
++    companyColor: "#A67BE6",
+   },
+   {
+     id: 5,
+@@ -79,13 +79,13 @@ const testimonials: Testimonial[] = [
+     title: "",
+     company: "",
+     initials: "VN",
+-    accentColor: "#f472b6",
+-    bgColor: "rgba(244,114,182,0.15)",
++    accentColor: "#A67BE6",
++    bgColor: "rgba(166,123,230,0.15)",
+     quote:
+       "The e-commerce platform QVS built handles our peak sale events with zero downtime — 100K concurrent users on Day 1 of our annual sale. Their scalability engineering is world-class.",
+     rating: 4,
+     companyInitials: "RP",
+-    companyColor: "#f472b6",
++    companyColor: "#A67BE6",
+   },
+   {
+     id: 6,
+@@ -93,13 +93,13 @@ const testimonials: Testimonial[] = [
+     title: "",
+     company: "",
+     initials: "DV",
+-    accentColor: "#fb923c",
+-    bgColor: "rgba(251,146,60,0.15)",
++    accentColor: "#A67BE6",
++    bgColor: "rgba(166,123,230,0.15)",
+     quote:
+       "QVS integrated IoT sensors, real-time dashboards, and predictive maintenance into our construction management system. Project delays dropped by 35% in the first quarter alone.",
+     rating: 5,
+     companyInitials: "BS",
+-    companyColor: "#fb923c",
++    companyColor: "#A67BE6",
+   },
+ ];
+ 
+@@ -112,13 +112,13 @@ function StarRating({ rating, color }: { rating: number; color: string }) {
+           width="16"
+           height="16"
+           viewBox="0 0 24 24"
+-          fill={star <= rating ? color : "rgba(255,255,255,0.15)"}
++          fill={star <= rating ? color : "rgba(42,33,68,0.15)"}
+           xmlns="http://www.w3.org/2000/svg"
+         >
+           <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+         </svg>
+       ))}
+-      <span className="text-xs ml-1" style={{ color: "rgba(255,255,255,0.45)" }}>
++      <span className="text-xs ml-1" style={{ color: "rgba(42,33,68,0.45)" }}>
+         {rating}.0
+       </span>
+     </div>
+@@ -130,7 +130,7 @@ function TestimonialCard({ t }: { t: Testimonial }) {
+     <div
+       className="flex-shrink-0 w-[360px] md:w-[400px] rounded-2xl p-6 flex flex-col gap-4 relative overflow-hidden"
+       style={{
+-        background: "rgba(255,255,255,0.03)",
++        background: "rgba(42,33,68,0.03)",
+         border: `1px solid ${t.accentColor}28`,
+         boxShadow: `0 0 30px ${t.accentColor}0a`,
+         transition: "transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out, border-color 0.3s ease-in-out, background 0.3s ease-in-out",
+@@ -140,14 +140,14 @@ function TestimonialCard({ t }: { t: Testimonial }) {
+         el.style.transform = "scale(1.03)";
+         el.style.borderColor = `${t.accentColor}70`;
+         el.style.boxShadow = `0 16px 48px rgba(0,0,0,0.4), 0 0 30px ${t.accentColor}25, 0 0 60px ${t.accentColor}10`;
+-        el.style.background = `rgba(255,255,255,0.055)`;
++        el.style.background = `rgba(42,33,68,0.055)`;
+       }}
+       onMouseLeave={(e) => {
+         const el = e.currentTarget;
+         el.style.transform = "scale(1)";
+         el.style.borderColor = `${t.accentColor}28`;
+         el.style.boxShadow = `0 0 30px ${t.accentColor}0a`;
+-        el.style.background = "rgba(255,255,255,0.03)";
++        el.style.background = "rgba(42,33,68,0.03)";
+       }}
+     >
+       {/* Subtle corner accent */}
+@@ -167,7 +167,7 @@ function TestimonialCard({ t }: { t: Testimonial }) {
+       {/* Quote */}
+       <p
+         className="text-sm leading-relaxed flex-1"
+-        style={{ color: "rgba(255,255,255,0.72)", fontFamily: "DM Sans, sans-serif" }}
++        style={{ color: "rgba(42,33,68,0.72)", fontFamily: "Plus Jakarta Sans, system-ui, sans-serif" }}
+       >
+         {t.quote}
+       </p>
+@@ -187,7 +187,7 @@ function TestimonialCard({ t }: { t: Testimonial }) {
+             background: t.bgColor,
+             border: `1.5px solid ${t.accentColor}50`,
+             color: t.accentColor,
+-            fontFamily: "Plus Jakarta Sans, sans-serif",
++            fontFamily: "Inter Tight, sans-serif",
+           }}
+         >
+           {t.initials}
+@@ -196,11 +196,11 @@ function TestimonialCard({ t }: { t: Testimonial }) {
+         <div className="flex-1 min-w-0">
+           <p
+             className="text-sm font-semibold truncate"
+-            style={{ color: "var(--text-primary)", fontFamily: "Plus Jakarta Sans, sans-serif" }}
++            style={{ color: "var(--text-primary)", fontFamily: "Inter Tight, sans-serif" }}
+           >
+             {t.name}
+           </p>
+-          <p className="text-xs truncate" style={{ color: "rgba(255,255,255,0.45)" }}>
++          <p className="text-xs truncate" style={{ color: "rgba(42,33,68,0.45)" }}>
+             {t.title}
+           </p>
+         </div>
+@@ -219,7 +219,7 @@ function TestimonialCard({ t }: { t: Testimonial }) {
+           >
+             {t.companyInitials}
+           </div>
+-          <span className="text-[11px] font-medium" style={{ color: "rgba(255,255,255,0.55)" }}>
++          <span className="text-[11px] font-medium" style={{ color: "rgba(42,33,68,0.55)" }}>
+             {t.company}
+           </span>
+         </div>
+@@ -272,7 +272,7 @@ export default function TestimonialsSection() {
+         className="absolute inset-0 pointer-events-none"
+         style={{
+           background:
+-            "radial-gradient(ellipse 70% 40% at 50% 50%, rgba(0,229,255,0.04) 0%, transparent 70%)",
++            "radial-gradient(ellipse 70% 40% at 50% 50%, rgba(138,87,214,0.04) 0%, transparent 70%)",
+         }}
+       />
+ 
+@@ -281,10 +281,10 @@ export default function TestimonialsSection() {
+         <div
+           className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold mb-5"
+           style={{
+-            background: "rgba(0,229,255,0.08)",
+-            border: "1px solid rgba(0,229,255,0.2)",
++            background: "rgba(138,87,214,0.08)",
++            border: "1px solid rgba(138,87,214,0.2)",
+             color: "var(--accent-cyan)",
+-            fontFamily: "DM Sans, sans-serif",
++            fontFamily: "Plus Jakarta Sans, system-ui, sans-serif",
+             letterSpacing: "0.08em",
+           }}
+         >
+@@ -298,7 +298,7 @@ export default function TestimonialsSection() {
+         <h2
+           className="text-2xl sm:text-3xl md:text-4xl font-extrabold mb-4"
+           style={{
+-            fontFamily: "Plus Jakarta Sans, sans-serif",
++            fontFamily: "Inter Tight, sans-serif",
+             color: "var(--text-primary)",
+             letterSpacing: "-0.02em",
+           }}
+@@ -306,7 +306,7 @@ export default function TestimonialsSection() {
+           Trusted by{" "}
+           <span
+             style={{
+-              background: "linear-gradient(135deg, #00e5ff 0%, #a78bfa 100%)",
++              background: "linear-gradient(135deg, #8A57D6 0%, #A67BE6 100%)",
+               WebkitBackgroundClip: "text",
+               WebkitTextFillColor: "transparent",
+             }}
+@@ -316,7 +316,7 @@ export default function TestimonialsSection() {
+         </h2>
+         <p
+           className="text-base max-w-xl mx-auto"
+-          style={{ color: "rgba(255,255,255,0.5)", fontFamily: "DM Sans, sans-serif" }}
++          style={{ color: "rgba(42,33,68,0.5)", fontFamily: "Plus Jakarta Sans, system-ui, sans-serif" }}
+         >
+           Real results from real clients — see how we've helped businesses across industries scale,
+           innovate, and outperform.
+@@ -362,28 +362,28 @@ export default function TestimonialsSection() {
+         <div
+           className="grid grid-cols-3 gap-4 rounded-2xl p-6"
+           style={{
+-            background: "rgba(255,255,255,0.02)",
+-            border: "1px solid rgba(255,255,255,0.06)",
++            background: "rgba(42,33,68,0.02)",
++            border: "1px solid rgba(42,33,68,0.06)",
+           }}
+         >
+           {[
+-            { value: "50+", label: "Happy Clients", color: "#00e5ff" },
+-            { value: "4.9", label: "Average Rating", color: "#f59e0b" },
+-            { value: "100%", label: "Project Success Rate", color: "#a78bfa" },
++            { value: "50+", label: "Happy Clients", color: "#8A57D6" },
++            { value: "4.9", label: "Average Rating", color: "#A67BE6" },
++            { value: "100%", label: "Project Success Rate", color: "#A67BE6" },
+           ].map((stat) => (
+             <div key={stat.label} className="text-center">
+               <div
+                 className="text-2xl md:text-3xl font-extrabold mb-1"
+                 style={{
+                   color: stat.color,
+-                  fontFamily: "Plus Jakarta Sans, sans-serif",
++                  fontFamily: "Inter Tight, sans-serif",
+                 }}
+               >
+                 {stat.value}
+               </div>
+               <div
+                 className="text-xs"
+-                style={{ color: "rgba(255,255,255,0.45)", fontFamily: "DM Sans, sans-serif" }}
++                style={{ color: "rgba(42,33,68,0.45)", fontFamily: "Plus Jakarta Sans, system-ui, sans-serif" }}
+               >
+                 {stat.label}
+               </div>
+diff --git a/src/app/layout.tsx b/src/app/layout.tsx
+index f1607e7..6dc8cf1 100644
+--- a/src/app/layout.tsx
++++ b/src/app/layout.tsx
+@@ -101,7 +101,7 @@ export default function RootLayout({
+       if(!document.getElementById(styleId)){
+         const style = document.createElement('style');
+         style.id = styleId;
+-        style.innerHTML = '.product-injected-link{ color: white; text-decoration: none; font-size: 14px; } .product-injected-link:hover{ color: var(--accent-cyan, #00e5ff); } .product-injected-link.active{ color: var(--accent-cyan, #00e5ff); font-weight: 600; }';
++        style.innerHTML = '.product-injected-link{ color: white; text-decoration: none; font-size: 14px; } .product-injected-link:hover{ color: var(--accent-cyan, #8A57D6); } .product-injected-link.active{ color: var(--accent-cyan, #8A57D6); font-weight: 600; }';
+         document.head.appendChild(style);
+       }
+ 
+diff --git a/src/app/product/page.tsx b/src/app/product/page.tsx
+index 61754e9..6a8cf3c 100644
+--- a/src/app/product/page.tsx
++++ b/src/app/product/page.tsx
+@@ -9,7 +9,7 @@ export default function ProductPage() {
+       <div
+         className="absolute inset-0 pointer-events-none"
+         style={{
+-          backgroundImage: `linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px)`,
++          backgroundImage: `linear-gradient(rgba(42,33,68,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(42,33,68,0.045) 1px, transparent 1px)`,
+           backgroundSize: "72px 72px",
+           zIndex: 0
+         }} />
+@@ -19,83 +19,83 @@ export default function ProductPage() {
+         <style dangerouslySetInnerHTML={{
+           __html: `
+           .product-page{ position:relative; overflow:hidden; overflow-x:hidden; width:100%; max-width:100vw; min-height:100vh; padding-top:7.5rem; background:
+-            radial-gradient(circle at 18% 2%, rgba(0,212,255,0.22), transparent 32rem),
+-            radial-gradient(circle at 84% 10%, rgba(245,158,11,0.14), transparent 30rem),
+-            linear-gradient(135deg, #070b16 0%, #0c1423 44%, #070b16 100%);
++            radial-gradient(circle at 18% 2%, rgba(138,87,214,0.22), transparent 32rem),
++            radial-gradient(circle at 84% 10%, rgba(166,123,230,0.14), transparent 30rem),
++            linear-gradient(135deg, #E6E2F2 0%, #D8D2EA 44%, #E6E2F2 100%);
+           }
+           :root{
+-            --accent-cyan:#00D4FF;
+-            --accent-lime:#A3E635;
+-            --accent-pink:#FB7185;
+-            --text-primary:#F0F4FF;
+-            --text-secondary:#94A3B8;
+-            --muted:#4B5E7A;
+-            --card-bg:rgba(12, 18, 32, 0.76);
++            --accent-cyan:#8A57D6;
++            --accent-lime:#C4AAF1;
++            --accent-pink:#A67BE6;
++            --text-primary:#2A2144;
++            --text-secondary:#5E5680;
++            --muted:#8A83A8;
++            --card-bg:rgba(230,226,242,0.76);
+           }
+-          .prose-container{ max-width:100%; min-width:0; margin:0 auto; color:var(--text-secondary); font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; line-height:1.75 }
+-          .prose-container h1{ color:var(--text-primary); font-family: 'Plus Jakarta Sans', sans-serif; font-weight:900 }
+-          .prose-container h2{ color:var(--text-primary); font-size:1.35rem; margin-top:1.4rem; margin-bottom:0.6rem; font-family: 'Plus Jakarta Sans', sans-serif; font-weight:800 }
+-          .prose-container h3{ color:var(--text-primary); font-size:1.1rem; margin-top:1rem; margin-bottom:0.5rem; font-family: 'Plus Jakarta Sans', sans-serif; font-weight:600 }
++          .prose-container{ max-width:100%; min-width:0; margin:0 auto; color:var(--text-secondary); font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; line-height:1.75 }
++          .prose-container h1{ color:var(--text-primary); font-family: 'Inter Tight', 'Plus Jakarta Sans', system-ui, sans-serif; font-weight:900 }
++          .prose-container h2{ color:var(--text-primary); font-size:1.35rem; margin-top:1.4rem; margin-bottom:0.6rem; font-family: 'Inter Tight', 'Plus Jakarta Sans', system-ui, sans-serif; font-weight:800 }
++          .prose-container h3{ color:var(--text-primary); font-size:1.1rem; margin-top:1rem; margin-bottom:0.5rem; font-family: 'Inter Tight', 'Plus Jakarta Sans', system-ui, sans-serif; font-weight:600 }
+           .prose-container p{ margin-bottom:0.9rem }
+           .prose-container a{ color:var(--accent-cyan); text-decoration:none; transition:opacity 0.2s }
+           .prose-container a:hover{ opacity:0.8; text-decoration:underline }
+-          .prose-container code{ background:rgba(255,255,255,0.06); padding:0.12rem 0.36rem; border-radius:6px; color:var(--accent-cyan); font-size:0.9em }
+-          .prose-container pre{ background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.07); padding:1rem; border-radius:12px; overflow:auto; color:var(--text-primary); font-family: monospace; font-size:0.9rem }
++          .prose-container code{ background:rgba(42,33,68,0.06); padding:0.12rem 0.36rem; border-radius:6px; color:var(--accent-cyan); font-size:0.9em }
++          .prose-container pre{ background:rgba(0,0,0,0.3); border:1px solid rgba(42,33,68,0.07); padding:1rem; border-radius:12px; overflow:auto; color:var(--text-primary); font-family: monospace; font-size:0.9rem }
+           h2,h3{ scroll-margin-top:7.5rem }
+           .product-hero{ position:relative; min-height:calc(100vh - 8rem); display:grid; grid-template-columns:minmax(0,0.95fr) minmax(360px,1.05fr); gap:3rem; align-items:center; padding:2rem 0 5rem; }
+           .hero-copy{ max-width:650px; }
+-          .product-kicker{ display:inline-flex; align-items:center; gap:0.65rem; padding:0.55rem 0.85rem; border:1px solid rgba(255,255,255,0.12); border-radius:999px; background:rgba(255,255,255,0.06); color:#dbeafe; font-weight:800; font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; }
+-          .status-dot{ width:0.55rem; height:0.55rem; border-radius:999px; background:var(--accent-lime); box-shadow:0 0 18px rgba(163,230,53,0.9); }
++          .product-kicker{ display:inline-flex; align-items:center; gap:0.65rem; padding:0.55rem 0.85rem; border:1px solid rgba(42,33,68,0.12); border-radius:999px; background:rgba(42,33,68,0.06); color:#2A2144; font-weight:800; font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; }
++          .status-dot{ width:0.55rem; height:0.55rem; border-radius:999px; background:var(--accent-lime); box-shadow:0 0 18px rgba(196,170,241,0.9); }
+           .hero-title{ margin:1.15rem 0 1rem; font-size:clamp(2.75rem, 6vw, 5.9rem); line-height:0.94; letter-spacing:0; }
+-          .hero-title span{ display:block; background:linear-gradient(90deg,#f8fafc 0%,#67e8f9 45%,#facc15 100%); -webkit-background-clip:text; color:transparent; }
+-          .hero-subtitle{ max-width:620px; color:#b7c4d8; font-size:1.12rem; line-height:1.8; }
++          .hero-title span{ display:block; background:linear-gradient(90deg,#2A2144 0%,#A67BE6 45%,#B79BEE 100%); -webkit-background-clip:text; color:transparent; }
++          .hero-subtitle{ max-width:620px; color:#5E5680; font-size:1.12rem; line-height:1.8; }
+           .hero-actions{ display:flex; flex-wrap:wrap; gap:0.85rem; margin-top:1.65rem; }
+-          .hero-button{ display:inline-flex; align-items:center; justify-content:center; gap:0.55rem; min-height:48px; padding:0 1.2rem; border-radius:12px; font-weight:900; border:1px solid rgba(255,255,255,0.12); transition:all 0.25s ease; }
+-          .hero-button.primary{ color:#06111c; background:linear-gradient(135deg,#67e8f9,#a3e635); box-shadow:0 18px 46px rgba(0,212,255,0.23); }
+-          .hero-button.secondary{ color:#eff6ff; background:rgba(255,255,255,0.06); }
++          .hero-button{ display:inline-flex; align-items:center; justify-content:center; gap:0.55rem; min-height:48px; padding:0 1.2rem; border-radius:12px; font-weight:900; border:1px solid rgba(42,33,68,0.12); transition:all 0.25s ease; }
++          .hero-button.primary{ color:#2A2144; background:linear-gradient(135deg,#A67BE6,#C4AAF1); box-shadow:0 18px 46px rgba(138,87,214,0.23); }
++          .hero-button.secondary{ color:#2A2144; background:rgba(42,33,68,0.06); }
+           .hero-button:hover{ transform:translateY(-2px); }
+           .hero-metrics{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0.8rem; margin-top:2rem; max-width:560px; }
+-          .metric-tile{ border:1px solid rgba(255,255,255,0.1); border-radius:14px; padding:1rem; background:rgba(255,255,255,0.055); }
+-          .metric-tile strong{ display:block; color:#fff; font-size:1.45rem; line-height:1; }
+-          .metric-tile span{ display:block; margin-top:0.45rem; color:#8fa3bd; font-size:0.82rem; }
++          .metric-tile{ border:1px solid rgba(42,33,68,0.1); border-radius:14px; padding:1rem; background:rgba(42,33,68,0.055); }
++          .metric-tile strong{ display:block; color:#2A2144; font-size:1.45rem; line-height:1; }
++          .metric-tile span{ display:block; margin-top:0.45rem; color:#5E5680; font-size:0.82rem; }
+           .product-preview{ position:relative; }
+-          .preview-shell{ border:1px solid rgba(255,255,255,0.13); border-radius:26px; background:linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.045)); padding:0.8rem; box-shadow:0 30px 90px rgba(0,0,0,0.5); }
+-          .preview-topbar{ display:flex; align-items:center; justify-content:space-between; padding:0.35rem 0.45rem 0.75rem; color:#9fb0c7; font-size:0.78rem; font-weight:800; }
++          .preview-shell{ border:1px solid rgba(42,33,68,0.13); border-radius:26px; background:linear-gradient(180deg, rgba(42,33,68,0.12), rgba(42,33,68,0.045)); padding:0.8rem; box-shadow:0 30px 90px rgba(0,0,0,0.5); }
++          .preview-topbar{ display:flex; align-items:center; justify-content:space-between; padding:0.35rem 0.45rem 0.75rem; color:#5E5680; font-size:0.78rem; font-weight:800; }
+           .preview-dots{ display:flex; gap:0.38rem; }
+-          .preview-dots span{ width:0.62rem; height:0.62rem; border-radius:999px; background:#475569; }
+-          .preview-dots span:nth-child(1){ background:#fb7185; }
+-          .preview-dots span:nth-child(2){ background:#facc15; }
+-          .preview-dots span:nth-child(3){ background:#a3e635; }
+-          .preview-shell img{ display:block; width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:18px; border:1px solid rgba(255,255,255,0.1); }
+-          .floating-panel{ position:absolute; right:-1rem; bottom:-1.4rem; width:min(300px,70%); border:1px solid rgba(255,255,255,0.14); border-radius:18px; padding:1rem; background:rgba(7,11,22,0.86); backdrop-filter:blur(18px); box-shadow:0 20px 55px rgba(0,0,0,0.38); }
+-          .floating-panel strong{ color:#fff; font-size:0.95rem; }
+-          .floating-panel div{ height:0.5rem; border-radius:999px; margin-top:0.75rem; background:linear-gradient(90deg,#67e8f9 0 76%,rgba(255,255,255,0.12) 76%); }
++          .preview-dots span{ width:0.62rem; height:0.62rem; border-radius:999px; background:#8A83A8; }
++          .preview-dots span:nth-child(1){ background:#A67BE6; }
++          .preview-dots span:nth-child(2){ background:#B79BEE; }
++          .preview-dots span:nth-child(3){ background:#C4AAF1; }
++          .preview-shell img{ display:block; width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:18px; border:1px solid rgba(42,33,68,0.1); }
++          .floating-panel{ position:absolute; right:-1rem; bottom:-1.4rem; width:min(300px,70%); border:1px solid rgba(42,33,68,0.14); border-radius:18px; padding:1rem; background:rgba(230,226,242,0.86); backdrop-filter:blur(18px); box-shadow:0 20px 55px rgba(0,0,0,0.38); }
++          .floating-panel strong{ color:#2A2144; font-size:0.95rem; }
++          .floating-panel div{ height:0.5rem; border-radius:999px; margin-top:0.75rem; background:linear-gradient(90deg,#A67BE6 0 76%,rgba(42,33,68,0.12) 76%); }
+           .section-layout{ display:grid; grid-template-columns:260px minmax(0,1fr); gap:1.2rem; align-items:start; min-width:0; }
+           .section-layout > *{ min-width:0; }
+           .toc-panel{ position:sticky; top:6.5rem; }
+           .toc-grid{ display:grid; grid-template-columns:1fr; gap:1rem }
+           .toc-grid ol{ margin:0 }
+ 
+-          .action-box{ position:relative; background:var(--card-bg); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); border:1px solid rgba(255,255,255,0.1); border-radius:18px; padding:26px; margin-bottom:1rem; transition: all 0.25s ease; width:100%; min-width:0; box-sizing:border-box; overflow:hidden; box-shadow:0 18px 60px rgba(0,0,0,0.2); }
++          .action-box{ position:relative; background:var(--card-bg); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); border:1px solid rgba(42,33,68,0.1); border-radius:18px; padding:26px; margin-bottom:1rem; transition: all 0.25s ease; width:100%; min-width:0; box-sizing:border-box; overflow:hidden; box-shadow:0 18px 60px rgba(0,0,0,0.2); }
+           .action-box *{ min-width:0; }
+           .action-box h2, .action-box h3{ max-width:100%; }
+           .action-box h2 span:last-child, .action-box h3 span:last-child{ overflow-wrap:anywhere; word-break:normal; }
+-          .action-box::before{ content:''; position:absolute; inset:0 0 auto 0; height:1px; background:linear-gradient(90deg, transparent, rgba(103,232,249,0.8), rgba(250,204,21,0.5), transparent); }
+-          .action-box[data-side="left"], .action-box[data-side="right"]{ margin-left:0; margin-right:0; border-left:1px solid rgba(255,255,255,0.1); border-right:1px solid rgba(255,255,255,0.1); }
+-          .action-box:hover{ border-color:rgba(103,232,249,0.28); transform:translateY(-2px); box-shadow: 0 24px 70px rgba(0,0,0,0.32), 0 0 42px rgba(0, 212, 255, 0.08); }
++          .action-box::before{ content:''; position:absolute; inset:0 0 auto 0; height:1px; background:linear-gradient(90deg, transparent, rgba(166,123,230,0.8), rgba(183,155,238,0.5), transparent); }
++          .action-box[data-side="left"], .action-box[data-side="right"]{ margin-left:0; margin-right:0; border-left:1px solid rgba(42,33,68,0.1); border-right:1px solid rgba(42,33,68,0.1); }
++          .action-box:hover{ border-color:rgba(166,123,230,0.28); transform:translateY(-2px); box-shadow: 0 24px 70px rgba(0,0,0,0.32), 0 0 42px rgba(138,87,214,0.08); }
+ 
+           .action-controls{ position:absolute; right:20px; top:20px; display:flex; gap:8px; align-items:center }
+           .action-box[data-side="right"] .action-controls{ left:20px; right:auto }
+-          .action-controls a{ padding:6px 12px; border-radius:8px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); color:var(--text-primary); font-weight:600; text-decoration:none; font-size:0.85rem; transition:all 0.2s }
+-          .action-controls a:hover{ background:var(--accent-cyan); color:#080C18 }
+-          .action-controls a.secondary{ background:transparent; border:1px solid rgba(255,255,255,0.1) }
+-          .action-controls a.secondary:hover{ background:rgba(255,255,255,0.1); color:var(--text-primary) }
++          .action-controls a{ padding:6px 12px; border-radius:8px; background:rgba(42,33,68,0.06); border:1px solid rgba(42,33,68,0.1); color:var(--text-primary); font-weight:600; text-decoration:none; font-size:0.85rem; transition:all 0.2s }
++          .action-controls a:hover{ background:var(--accent-cyan); color:#D8D2EA }
++          .action-controls a.secondary{ background:transparent; border:1px solid rgba(42,33,68,0.1) }
++          .action-controls a.secondary:hover{ background:rgba(42,33,68,0.1); color:var(--text-primary) }
+ 
+           /* Media/image responsive */
+-          .section-media{ margin:20px 0; display:flex; justify-content:center; border-radius:16px; overflow:hidden; border:1px solid rgba(255, 255, 255, 0.1); background:rgba(255,255,255,0.04); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.34) }
++          .section-media{ margin:20px 0; display:flex; justify-content:center; border-radius:16px; overflow:hidden; border:1px solid rgba(42,33,68,0.1); background:rgba(42,33,68,0.04); box-shadow: 0 16px 40px rgba(0,0,0,0.34) }
+           .section-media img{ width:100%; height:auto; display:block; transition:transform 0.4s ease-in-out }
+           .section-media img:hover{ transform:scale(1.03) }
+-          .section-pill{ width:34px; height:34px; border-radius:11px; display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto; color:#06111c; font-weight:900; background:linear-gradient(135deg,#67e8f9,#a3e635); box-shadow:0 12px 28px rgba(0,212,255,0.2); }
++          .section-pill{ width:34px; height:34px; border-radius:11px; display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto; color:#2A2144; font-weight:900; background:linear-gradient(135deg,#A67BE6,#C4AAF1); box-shadow:0 12px 28px rgba(138,87,214,0.2); }
+ 
+           /* responsive: tablet and mobile */
+           @media (max-width:1024px){ 
+@@ -163,7 +163,7 @@ export default function ProductPage() {
+               <div className="floating-panel">
+                 <strong>Workload health</strong>
+                 <div aria-hidden />
+-                <p style={{ margin: "0.7rem 0 0", color: "#9fb0c7", fontSize: "0.82rem" }}>Smart visibility across projects, teams, and delivery risk.</p>
++                <p style={{ margin: "0.7rem 0 0", color: "#5E5680", fontSize: "0.82rem" }}>Smart visibility across projects, teams, and delivery risk.</p>
+               </div>
+             </div>
+           </header>
+@@ -219,7 +219,7 @@ export default function ProductPage() {
+ 
+           <article id="landing" className="mb-6 action-box" data-side="right">
+             <h2 style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)', letterSpacing: '0.2px', margin: 0 }}>
+-              <span aria-hidden style={{ width: 8, height: 28, borderRadius: 6, background: 'linear-gradient(180deg, var(--accent-cyan), #16a34a)' }} />
++              <span aria-hidden style={{ width: 8, height: 28, borderRadius: 6, background: 'linear-gradient(180deg, var(--accent-cyan), #9966E0)' }} />
+               <span>1. Landing Page &amp; Authentication</span>
+             </h2>
+             <div style={{ marginTop: "16px" }}>
+@@ -249,7 +249,7 @@ export default function ProductPage() {
+ 
+           <article id="dashboard" className="mb-6 action-box" data-side="left">
+             <h2 style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)', letterSpacing: '0.2px', margin: 0 }}>
+-              <span aria-hidden style={{ width: 8, height: 28, borderRadius: 6, background: 'linear-gradient(180deg, var(--accent-cyan), #16a34a)' }} />
++              <span aria-hidden style={{ width: 8, height: 28, borderRadius: 6, background: 'linear-gradient(180deg, var(--accent-cyan), #9966E0)' }} />
+               <span>2. Unified Command Center: Dashboard</span>
+             </h2>
+             <div style={{ marginTop: "16px" }}>
+@@ -276,7 +276,7 @@ export default function ProductPage() {
+ 
+           <article id="user-management" className="mb-6 action-box" data-side="right">
+             <h2 style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)', letterSpacing: '0.2px', margin: 0 }}>
+-              <span aria-hidden style={{ width: 8, height: 28, borderRadius: 6, background: 'linear-gradient(180deg, var(--accent-cyan), #16a34a)' }} />
++              <span aria-hidden style={{ width: 8, height: 28, borderRadius: 6, background: 'linear-gradient(180deg, var(--accent-cyan), #9966E0)' }} />
+               <span>3. User &amp; Organizational Directory Management</span>
+             </h2>
+             <div style={{ marginTop: "16px" }}>
+@@ -312,7 +312,7 @@ export default function ProductPage() {
+ 
+           <article id="projects" className="mb-6 action-box" data-side="left">
+             <h2 style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)', letterSpacing: '0.2px', margin: 0 }}>
+-              <span aria-hidden style={{ width: 8, height: 28, borderRadius: 6, background: 'linear-gradient(180deg, var(--accent-cyan), #16a34a)' }} />
++              <span aria-hidden style={{ width: 8, height: 28, borderRadius: 6, background: 'linear-gradient(180deg, var(--accent-cyan), #9966E0)' }} />
+               <span>4. Project &amp; Milestone Management</span>
+             </h2>
+             <div style={{ marginTop: "16px" }}>
+@@ -326,16 +326,16 @@ export default function ProductPage() {
+ 
+               <div className="section-media">
+                 <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="auto" viewBox="0 0 700 250" style={{ maxHeight: "250px" }}>
+-                  <rect width="700" height="250" fill="#111827" rx="8" />
++                  <rect width="700" height="250" fill="#F6F4FB" rx="8" />
+                   <g transform="translate(50,30)">
+-                    <text x="0" y="0" fontSize="14" fontWeight="700" fill="#F0F4FF">Project Milestone Progress</text>
+-                    <line x1="0" x2="600" y1="50" y2="50" stroke="#00D4FF" strokeWidth="3" strokeLinecap="round" />
+-                    <circle cx="0" cy="50" r="8" fill="#00D4FF" />
+-                    <circle cx="150" cy="50" r="8" fill="#3b82f6" />
+-                    <circle cx="300" cy="50" r="8" fill="#8b5cf6" />
+-                    <circle cx="450" cy="50" r="8" fill="#ec4899" />
+-                    <circle cx="600" cy="50" r="8" fill="#f59e0b" />
+-                    <g fontSize="12" fill="#94A3B8">
++                    <text x="0" y="0" fontSize="14" fontWeight="700" fill="#2A2144">Project Milestone Progress</text>
++                    <line x1="0" x2="600" y1="50" y2="50" stroke="#8A57D6" strokeWidth="3" strokeLinecap="round" />
++                    <circle cx="0" cy="50" r="8" fill="#8A57D6" />
++                    <circle cx="150" cy="50" r="8" fill="#7C4DCC" />
++                    <circle cx="300" cy="50" r="8" fill="#7C4DCC" />
++                    <circle cx="450" cy="50" r="8" fill="#7C4DCC" />
++                    <circle cx="600" cy="50" r="8" fill="#A67BE6" />
++                    <g fontSize="12" fill="#5E5680">
+                       <text x="-20" y="90">Planning</text>
+                       <text x="130" y="90">Dev</text>
+                       <text x="280" y="90">Testing</text>
+@@ -357,7 +357,7 @@ export default function ProductPage() {
+ 
+           <article id="tasks" className="mb-6 action-box" data-side="right">
+             <h2 style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)', letterSpacing: '0.2px', margin: 0 }}>
+-              <span aria-hidden style={{ width: 8, height: 28, borderRadius: 6, background: 'linear-gradient(180deg, var(--accent-cyan), #16a34a)' }} />
++              <span aria-hidden style={{ width: 8, height: 28, borderRadius: 6, background: 'linear-gradient(180deg, var(--accent-cyan), #9966E0)' }} />
+               <span>5. Task &amp; Subtask Lifecycle Management</span>
+             </h2>
+             <div style={{ marginTop: "16px" }}>
+@@ -369,7 +369,7 @@ export default function ProductPage() {
+               <div className="overflow-auto mt-6">
+                 <table className="w-full text-sm" style={{ borderCollapse: 'collapse', color: 'var(--text-secondary)' }}>
+                   <thead>
+-                    <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
++                    <tr style={{ borderBottom: '1px solid rgba(42,33,68,0.08)' }}>
+                       <th className="text-left py-2 font-bold" style={{ color: 'var(--text-primary)' }}>Action</th>
+                       <th className="text-left py-2 font-bold" style={{ color: 'var(--text-primary)' }}>Target</th>
+                       <th className="text-left py-2 font-bold" style={{ color: 'var(--text-primary)' }}>Fields Required</th>
+@@ -377,7 +377,7 @@ export default function ProductPage() {
+                     </tr>
+                   </thead>
+                   <tbody>
+-                    <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
++                    <tr style={{ borderBottom: '1px solid rgba(42,33,68,0.05)' }}>
+                       <td className="py-3" style={{ fontWeight: 600, color: 'var(--accent-cyan)' }}>Create Task</td>
+                       <td>Parent Project</td>
+                       <td>Title, Description, Priority, Assignee, Status, Dates</td>
+@@ -397,7 +397,7 @@ export default function ProductPage() {
+ 
+           <article id="kanban" className="mb-6 action-box" data-side="left">
+             <h2 style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)', letterSpacing: '0.2px', margin: 0 }}>
+-              <span aria-hidden style={{ width: 8, height: 28, borderRadius: 6, background: 'linear-gradient(180deg, var(--accent-cyan), #16a34a)' }} />
++              <span aria-hidden style={{ width: 8, height: 28, borderRadius: 6, background: 'linear-gradient(180deg, var(--accent-cyan), #9966E0)' }} />
+               <span>6. Interactive Kanban Board</span>
+             </h2>
+             <div style={{ marginTop: "16px" }}>
+@@ -418,7 +418,7 @@ export default function ProductPage() {
+ 
+           <article id="focus" className="mb-6 action-box" data-side="right">
+             <h2 style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)', letterSpacing: '0.2px', margin: 0 }}>
+-              <span aria-hidden style={{ width: 8, height: 28, borderRadius: 6, background: 'linear-gradient(180deg, var(--accent-cyan), #16a34a)' }} />
++              <span aria-hidden style={{ width: 8, height: 28, borderRadius: 6, background: 'linear-gradient(180deg, var(--accent-cyan), #9966E0)' }} />
+               <span>7. Focus Mode Panel</span>
+             </h2>
+             <div style={{ marginTop: "16px" }}>
+@@ -431,7 +431,7 @@ export default function ProductPage() {
+ 
+           <article id="resource" className="mb-6 action-box" data-side="left">
+             <h2 style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)', letterSpacing: '0.2px', margin: 0 }}>
+-              <span aria-hidden style={{ width: 8, height: 28, borderRadius: 6, background: 'linear-gradient(180deg, var(--accent-cyan), #16a34a)' }} />
++              <span aria-hidden style={{ width: 8, height: 28, borderRadius: 6, background: 'linear-gradient(180deg, var(--accent-cyan), #9966E0)' }} />
+               <span>8. Resource Allocation &amp; Team Workload</span>
+             </h2>
+             <div style={{ marginTop: "16px" }}>
+@@ -440,32 +440,32 @@ export default function ProductPage() {
+ 
+               <div className="section-media">
+                 <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="auto" viewBox="0 0 700 280" style={{ maxHeight: "280px" }}>
+-                  <rect width="700" height="280" fill="#111827" rx="8" />
++                  <rect width="700" height="280" fill="#F6F4FB" rx="8" />
+                   <g transform="translate(50,30)">
+-                    <text x="0" y="0" fontSize="14" fontWeight="700" fill="#F0F4FF">Team Workload Distribution</text>
++                    <text x="0" y="0" fontSize="14" fontWeight="700" fill="#2A2144">Team Workload Distribution</text>
+                     <g transform="translate(0,40)">
+-                      <rect x="0" y="0" width="400" height="30" rx="4" fill="#00D4FF" opacity="0.3" />
+-                      <rect x="0" y="0" width="280" height="30" rx="4" fill="#00D4FF" />
+-                      <text x="290" y="22" fontSize="12" fill="#080C18" fontWeight="bold">70%</text>
+-                      <text x="0" y="-5" fontSize="11" fill="#94A3B8">Engineering</text>
++                      <rect x="0" y="0" width="400" height="30" rx="4" fill="#8A57D6" opacity="0.3" />
++                      <rect x="0" y="0" width="280" height="30" rx="4" fill="#8A57D6" />
++                      <text x="290" y="22" fontSize="12" fill="#D8D2EA" fontWeight="bold">70%</text>
++                      <text x="0" y="-5" fontSize="11" fill="#5E5680">Engineering</text>
+                     </g>
+                     <g transform="translate(0,95)">
+-                      <rect x="0" y="0" width="400" height="30" rx="4" fill="#3b82f6" opacity="0.3" />
+-                      <rect x="0" y="0" width="320" height="30" rx="4" fill="#3b82f6" />
++                      <rect x="0" y="0" width="400" height="30" rx="4" fill="#7C4DCC" opacity="0.3" />
++                      <rect x="0" y="0" width="320" height="30" rx="4" fill="#7C4DCC" />
+                       <text x="330" y="22" fontSize="12" fill="#ffffff" fontWeight="bold">80%</text>
+-                      <text x="0" y="-5" fontSize="11" fill="#94A3B8">Design</text>
++                      <text x="0" y="-5" fontSize="11" fill="#5E5680">Design</text>
+                     </g>
+                     <g transform="translate(0,150)">
+-                      <rect x="0" y="0" width="400" height="30" rx="4" fill="#8b5cf6" opacity="0.3" />
+-                      <rect x="0" y="0" width="200" height="30" rx="4" fill="#8b5cf6" />
++                      <rect x="0" y="0" width="400" height="30" rx="4" fill="#7C4DCC" opacity="0.3" />
++                      <rect x="0" y="0" width="200" height="30" rx="4" fill="#7C4DCC" />
+                       <text x="210" y="22" fontSize="12" fill="#ffffff" fontWeight="bold">50%</text>
+-                      <text x="0" y="-5" fontSize="11" fill="#94A3B8">QA</text>
++                      <text x="0" y="-5" fontSize="11" fill="#5E5680">QA</text>
+                     </g>
+                     <g transform="translate(0,205)">
+-                      <rect x="0" y="0" width="400" height="30" rx="4" fill="#ec4899" opacity="0.3" />
+-                      <rect x="0" y="0" width="360" height="30" rx="4" fill="#ec4899" />
++                      <rect x="0" y="0" width="400" height="30" rx="4" fill="#7C4DCC" opacity="0.3" />
++                      <rect x="0" y="0" width="360" height="30" rx="4" fill="#7C4DCC" />
+                       <text x="370" y="22" fontSize="12" fill="#ffffff" fontWeight="bold">90%</text>
+-                      <text x="0" y="-5" fontSize="11" fill="#94A3B8">DevOps</text>
++                      <text x="0" y="-5" fontSize="11" fill="#5E5680">DevOps</text>
+                     </g>
+                   </g>
+                 </svg>
+@@ -475,7 +475,7 @@ export default function ProductPage() {
+ 
+           <article id="analytics" className="mb-6 action-box" data-side="right">
+             <h2 style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)', letterSpacing: '0.2px', margin: 0 }}>
+-              <span aria-hidden style={{ width: 8, height: 28, borderRadius: 6, background: 'linear-gradient(180deg, var(--accent-cyan), #16a34a)' }} />
++              <span aria-hidden style={{ width: 8, height: 28, borderRadius: 6, background: 'linear-gradient(180deg, var(--accent-cyan), #9966E0)' }} />
+               <span>9. Enterprise Analytics &amp; Visual BI</span>
+             </h2>
+             <div style={{ marginTop: "16px" }}>
+@@ -496,7 +496,7 @@ export default function ProductPage() {
+ 
+           <article id="settings" className="mb-6 action-box" data-side="left">
+             <h2 style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)', letterSpacing: '0.2px', margin: 0 }}>
+-              <span aria-hidden style={{ width: 8, height: 28, borderRadius: 6, background: 'linear-gradient(180deg, var(--accent-cyan), #16a34a)' }} />
++              <span aria-hidden style={{ width: 8, height: 28, borderRadius: 6, background: 'linear-gradient(180deg, var(--accent-cyan), #9966E0)' }} />
+               <span>10. Personal Settings &amp; Profile Customization</span>
+             </h2>
+             <div style={{ marginTop: "16px" }}>
+@@ -523,7 +523,7 @@ export default function ProductPage() {
+ 
+           <article id="cleanup" className="mb-6 action-box" data-side="right">
+             <h2 style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)', letterSpacing: '0.2px', margin: 0 }}>
+-              <span aria-hidden style={{ width: 8, height: 28, borderRadius: 6, background: 'linear-gradient(180deg, var(--accent-cyan), #16a34a)' }} />
++              <span aria-hidden style={{ width: 8, height: 28, borderRadius: 6, background: 'linear-gradient(180deg, var(--accent-cyan), #9966E0)' }} />
+               <span>11. Data Cleanup: Safe Deletion Workflows</span>
+             </h2>
+             <div style={{ marginTop: "16px" }}>
+@@ -541,7 +541,7 @@ export default function ProductPage() {
+ 
+           <article id="faq" className="mb-6 action-box" data-side="left">
+             <h2 style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)', letterSpacing: '0.2px', margin: 0 }}>
+-              <span aria-hidden style={{ width: 8, height: 28, borderRadius: 6, background: 'linear-gradient(180deg, var(--accent-cyan), #16a34a)' }} />
++              <span aria-hidden style={{ width: 8, height: 28, borderRadius: 6, background: 'linear-gradient(180deg, var(--accent-cyan), #9966E0)' }} />
+               <span>12. Frequently Asked Questions (FAQ)</span>
+             </h2>
+             <div style={{ marginTop: "16px" }}>
+diff --git a/src/components/ActionableFlow.tsx b/src/components/ActionableFlow.tsx
+index 81a7275..9d41e53 100644
+--- a/src/components/ActionableFlow.tsx
++++ b/src/components/ActionableFlow.tsx
+@@ -20,9 +20,9 @@ export default function ActionableFlow() {
+   }
+ 
+   return (
+-    <div style={{ marginTop: 18, padding: 16, borderRadius: 16, background: 'rgba(255,255,255,0.055)', border: '1px solid rgba(255,255,255,0.1)', boxShadow: '0 18px 45px rgba(0,0,0,0.24)', overflow: 'auto' }}>
++    <div style={{ marginTop: 18, padding: 16, borderRadius: 16, background: 'rgba(42,33,68,0.055)', border: '1px solid rgba(42,33,68,0.1)', boxShadow: '0 18px 45px rgba(0,0,0,0.24)', overflow: 'auto' }}>
+       <h3 style={{ margin: 0, color: 'var(--text-primary)' }}>Task Lifecycle</h3>
+-      <p style={{ color: '#9fb0c7', marginTop: 6, marginBottom: 12 }}>Click any node to view the related section or start the workflow.</p>
++      <p style={{ color: '#5E5680', marginTop: 6, marginBottom: 12 }}>Click any node to view the related section or start the workflow.</p>
+ 
+       <svg width="100%" height="110" viewBox="0 0 900 110" xmlns="http://www.w3.org/2000/svg">
+         <defs>
+@@ -31,32 +31,32 @@ export default function ActionableFlow() {
+ 
+         {/* Nodes */}
+         <g style={{ cursor: 'pointer' }} onClick={() => goToSection('projects')}>
+-          <rect x="10" y="20" rx="10" ry="10" width="160" height="60" fill="#172554" stroke="#67e8f9" opacity="0.95" />
+-          <text x="90" y="58" textAnchor="middle" style={{ fontWeight: 800, fill: '#e0f2fe' }}>Project</text>
++          <rect x="10" y="20" rx="10" ry="10" width="160" height="60" fill="#F6F4FB" stroke="#A67BE6" opacity="0.95" />
++          <text x="90" y="58" textAnchor="middle" style={{ fontWeight: 800, fill: '#2A2144' }}>Project</text>
+         </g>
+ 
+         <g transform="translate(190,0)" style={{ cursor: 'pointer' }} onClick={() => goToSection('tasks')}>
+-          <rect x="10" y="20" rx="10" ry="10" width="160" height="60" fill="#064e3b" stroke="#a3e635" opacity="0.95" />
+-          <text x="90" y="58" textAnchor="middle" style={{ fontWeight: 800, fill: '#ecfccb' }}>Create Task</text>
++          <rect x="10" y="20" rx="10" ry="10" width="160" height="60" fill="#F6F4FB" stroke="#C4AAF1" opacity="0.95" />
++          <text x="90" y="58" textAnchor="middle" style={{ fontWeight: 800, fill: '#2A2144' }}>Create Task</text>
+         </g>
+ 
+         <g transform="translate(370,0)" style={{ cursor: 'pointer' }} onClick={() => goToSection('kanban')}>
+-          <rect x="10" y="20" rx="10" ry="10" width="160" height="60" fill="#713f12" stroke="#facc15" opacity="0.95" />
+-          <text x="90" y="58" textAnchor="middle" style={{ fontWeight: 800, fill: '#fef9c3' }}>In Progress</text>
++          <rect x="10" y="20" rx="10" ry="10" width="160" height="60" fill="#B79BEE" stroke="#B79BEE" opacity="0.95" />
++          <text x="90" y="58" textAnchor="middle" style={{ fontWeight: 800, fill: '#2A2144' }}>In Progress</text>
+         </g>
+ 
+         <g transform="translate(550,0)" style={{ cursor: 'pointer' }} onClick={() => goToSection('focus')}>
+-          <rect x="10" y="20" rx="10" ry="10" width="160" height="60" fill="#4c1d95" stroke="#c4b5fd" opacity="0.95" />
+-          <text x="90" y="58" textAnchor="middle" style={{ fontWeight: 800, fill: '#ede9fe' }}>Review</text>
++          <rect x="10" y="20" rx="10" ry="10" width="160" height="60" fill="#B79BEE" stroke="#A67BE6" opacity="0.95" />
++          <text x="90" y="58" textAnchor="middle" style={{ fontWeight: 800, fill: '#2A2144' }}>Review</text>
+         </g>
+ 
+         <g transform="translate(730,0)" style={{ cursor: 'pointer' }} onClick={() => goToSection('dashboard')}>
+-          <rect x="10" y="20" rx="10" ry="10" width="160" height="60" fill="#881337" stroke="#fb7185" opacity="0.95" />
+-          <text x="90" y="58" textAnchor="middle" style={{ fontWeight: 800, fill: '#ffe4e6' }}>Done</text>
++          <rect x="10" y="20" rx="10" ry="10" width="160" height="60" fill="#B79BEE" stroke="#A67BE6" opacity="0.95" />
++          <text x="90" y="58" textAnchor="middle" style={{ fontWeight: 800, fill: '#2A2144' }}>Done</text>
+         </g>
+ 
+         {/* Arrows */}
+-        <g stroke="#67e8f9" strokeWidth="2" strokeLinecap="round" opacity="0.75">
++        <g stroke="#A67BE6" strokeWidth="2" strokeLinecap="round" opacity="0.75">
+           <path d="M170 50 L190 50" />
+           <path d="M350 50 L370 50" />
+           <path d="M530 50 L550 50" />
+@@ -65,8 +65,8 @@ export default function ActionableFlow() {
+       </svg>
+ 
+       <div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
+-        <button onClick={() => goToSection('tasks')} style={{ padding: '9px 13px', borderRadius: 10, background: 'linear-gradient(135deg,#67e8f9,#a3e635)', color: '#06111c', fontWeight: 800, border: 'none' }}>Start Create Task</button>
+-        <button onClick={() => goToSection('kanban')} style={{ padding: '9px 13px', borderRadius: 10, background: 'rgba(255,255,255,0.06)', color: '#e2e8f0', border: '1px solid rgba(255,255,255,0.1)' }}>Open Kanban</button>
++        <button onClick={() => goToSection('tasks')} style={{ padding: '9px 13px', borderRadius: 10, background: 'linear-gradient(135deg,#A67BE6,#C4AAF1)', color: '#2A2144', fontWeight: 800, border: 'none' }}>Start Create Task</button>
++        <button onClick={() => goToSection('kanban')} style={{ padding: '9px 13px', borderRadius: 10, background: 'rgba(42,33,68,0.06)', color: '#3A3058', border: '1px solid rgba(42,33,68,0.1)' }}>Open Kanban</button>
+       </div>
+     </div>
+   );
+diff --git a/src/components/Footer.tsx b/src/components/Footer.tsx
+index 52cae25..d342bb0 100644
+--- a/src/components/Footer.tsx
++++ b/src/components/Footer.tsx
+@@ -44,7 +44,7 @@ export default function Footer() {
+                   className="w-full h-full object-contain"
+                 />
+               </div>
+-              <span className="font-jakarta font-800 text-[15px] tracking-tight text-white" style={{ fontWeight: 800 }}>
++              <span className="font-jakarta font-800 text-[15px] tracking-tight text-[#2A2144]" style={{ fontWeight: 800 }}>
+                 Quantum<span style={{ color: "var(--accent-cyan)" }}>Vertex</span>
+               </span>
+             </Link>
+@@ -58,8 +58,8 @@ export default function Footer() {
+                 rel="noopener noreferrer"
+                 className="w-9 h-9 rounded-lg flex items-center justify-center transition-all duration-200"
+                 style={{
+-                  background: "rgba(255,255,255,0.06)",
+-                  border: "1px solid rgba(255,255,255,0.1)",
++                  background: "rgba(42,33,68,0.06)",
++                  border: "1px solid rgba(42,33,68,0.1)",
+                   color: "var(--text-secondary)",
+                 }}
+                 aria-label="Quantum Vertex Solutions on LinkedIn"
+@@ -68,7 +68,7 @@ export default function Footer() {
+                   (e.currentTarget as HTMLAnchorElement).style.color = "var(--accent-cyan)";
+                 }}
+                 onMouseLeave={(e) => {
+-                  (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(255,255,255,0.1)";
++                  (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(42,33,68,0.1)";
+                   (e.currentTarget as HTMLAnchorElement).style.color = "var(--text-secondary)";
+                 }}
+               >
+@@ -84,8 +84,8 @@ export default function Footer() {
+                 rel="noopener noreferrer"
+                 className="w-9 h-9 rounded-lg flex items-center justify-center transition-all duration-200"
+                 style={{
+-                  background: "rgba(255,255,255,0.06)",
+-                  border: "1px solid rgba(255,255,255,0.1)",
++                  background: "rgba(42,33,68,0.06)",
++                  border: "1px solid rgba(42,33,68,0.1)",
+                   color: "var(--text-secondary)",
+                 }}
+                 aria-label="Quantum Vertex Solutions on Facebook"
+@@ -94,7 +94,7 @@ export default function Footer() {
+                   (e.currentTarget as HTMLAnchorElement).style.color = "var(--accent-cyan)";
+                 }}
+                 onMouseLeave={(e) => {
+-                  (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(255,255,255,0.1)";
++                  (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(42,33,68,0.1)";
+                   (e.currentTarget as HTMLAnchorElement).style.color = "var(--text-secondary)";
+                 }}
+               >
+@@ -107,7 +107,7 @@ export default function Footer() {
+ 
+           {/* Quick Links */}
+           <div className="md:col-span-2">
+-            <h4 className="font-jakarta font-700 text-sm text-white mb-5" style={{ fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase", fontSize: "0.75rem", color: "var(--text-muted)" }}>
++            <h4 className="font-jakarta font-700 text-sm text-[#2A2144] mb-5" style={{ fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase", fontSize: "0.75rem", color: "var(--text-muted)" }}>
+               Quick Links
+             </h4>
+             <ul className="space-y-3">
+@@ -129,7 +129,7 @@ export default function Footer() {
+ 
+           {/* Services */}
+           <div className="md:col-span-3">
+-            <h4 className="font-jakarta font-700 text-sm text-white mb-5" style={{ fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase", fontSize: "0.75rem", color: "var(--text-muted)" }}>
++            <h4 className="font-jakarta font-700 text-sm text-[#2A2144] mb-5" style={{ fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase", fontSize: "0.75rem", color: "var(--text-muted)" }}>
+               Services
+             </h4>
+             <ul className="space-y-3">
+@@ -151,7 +151,7 @@ export default function Footer() {
+ 
+           {/* Contact */}
+           <div className="md:col-span-3">
+-            <h4 className="font-jakarta font-700 text-sm text-white mb-5" style={{ fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase", fontSize: "0.75rem", color: "var(--text-muted)" }}>
++            <h4 className="font-jakarta font-700 text-sm text-[#2A2144] mb-5" style={{ fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase", fontSize: "0.75rem", color: "var(--text-muted)" }}>
+               Contact
+             </h4>
+             <ul className="space-y-4">
+diff --git a/src/components/Header.tsx b/src/components/Header.tsx
+index 06efb18..92eadb3 100644
+--- a/src/components/Header.tsx
++++ b/src/components/Header.tsx
+@@ -75,17 +75,17 @@ export default function Header() {
+   };
+ 
+   const linkClass = (href: string) =>
+-    pathname === href ? "text-cyan-300 font-medium text-sm" : "text-sm text-white hover:text-cyan-300";
++    pathname === href ? "text-[#A67BE6] font-medium text-sm" : "text-sm text-[#2A2144] hover:text-[#A67BE6]";
+ 
+   return (
+     <>
+       <header
+         className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+         style={{
+-          background: scrolled ? "rgba(8, 12, 24, 0.92)" : "transparent",
++          background: scrolled ? "rgba(216,210,234,0.92)" : "transparent",
+           backdropFilter: scrolled ? "blur(20px)" : "none",
+           WebkitBackdropFilter: scrolled ? "blur(20px)" : "none",
+-          borderBottom: scrolled ? "1px solid rgba(255,255,255,0.07)" : "1px solid transparent",
++          borderBottom: scrolled ? "1px solid rgba(42,33,68,0.07)" : "1px solid transparent",
+         }}
+       >
+         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+@@ -98,8 +98,8 @@ export default function Header() {
+             <div
+               className="w-20 h-20 rounded-full overflow-hidden flex-shrink-0"
+               style={{
+-                border: "2px solid rgba(0, 229, 255, 0.7)",
+-                boxShadow: "0 0 10px rgba(0, 229, 255, 0.35), 0 0 20px rgba(0, 229, 255, 0.15)",
++                border: "2px solid rgba(138,87,214,0.7)",
++                boxShadow: "0 0 10px rgba(138,87,214,0.35), 0 0 20px rgba(138,87,214,0.15)",
+                 background: "#ffffff",
+               }}
+             >
+@@ -139,7 +139,7 @@ export default function Header() {
+                       border: "none",
+                       cursor: "pointer",
+                       fontSize: "1rem",
+-                      fontFamily: "DM Sans, sans-serif",
++                      fontFamily: "Plus Jakarta Sans, system-ui, sans-serif",
+                       padding: "8px 16px",
+                     }}
+                   >
+@@ -168,7 +168,7 @@ export default function Header() {
+                     border: "none",
+                     cursor: "pointer",
+                     fontSize: "1rem",
+-                    fontFamily: "DM Sans, sans-serif",
++                    fontFamily: "Plus Jakarta Sans, system-ui, sans-serif",
+                     padding: "8px 16px",
+                     textDecoration: "none",
+                   }}
+@@ -200,18 +200,18 @@ export default function Header() {
+           {/* Mobile hamburger */}
+           <button
+             className="md:hidden p-2 rounded-lg"
+-            style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)" }}
++            style={{ background: "rgba(42,33,68,0.06)", border: "1px solid rgba(42,33,68,0.1)" }}
+             onClick={() => setMobileOpen(!mobileOpen)}
+             aria-label="Toggle mobile menu"
+           >
+-            <Icon name={mobileOpen ? "XMarkIcon" : "Bars3Icon"} size={24} className="text-white" />
++            <Icon name={mobileOpen ? "XMarkIcon" : "Bars3Icon"} size={24} className="text-[#2A2144]" />
+           </button>
+         </div>
+       </header>
+ 
+       {/* Mobile Menu */}
+       {mobileOpen && (
+-        <div className="fixed inset-0 z-40 md:hidden flex flex-col" style={{ background: "rgba(8,12,24,0.98)", backdropFilter: "blur(20px)" }}>
++        <div className="fixed inset-0 z-40 md:hidden flex flex-col" style={{ background: "rgba(216,210,234,0.98)", backdropFilter: "blur(20px)" }}>
+           <div className="h-20" />
+           <nav className="flex flex-col items-center justify-center flex-1 gap-8 px-6">
+             {navItems.map((item, i) => {
+diff --git a/src/components/InteractiveChart.tsx b/src/components/InteractiveChart.tsx
+index 87e796a..31ced11 100644
+--- a/src/components/InteractiveChart.tsx
++++ b/src/components/InteractiveChart.tsx
+@@ -8,9 +8,9 @@ export default function InteractiveChart() {
+   const router = useRouter();
+ 
+   const segments = [
+-    { key: 'complete', label: 'Complete', color: '#10b981', value: 45 },
+-    { key: 'inprogress', label: 'In Progress', color: '#60a5fa', value: 30 },
+-    { key: 'overdue', label: 'Overdue', color: '#fb7185', value: 25 },
++    { key: 'complete', label: 'Complete', color: '#C4AAF1', value: 45 },
++    { key: 'inprogress', label: 'In Progress', color: '#7C4DCC', value: 30 },
++    { key: 'overdue', label: 'Overdue', color: '#A67BE6', value: 25 },
+   ];
+ 
+   function goToAnalytics() {
+@@ -38,36 +38,36 @@ export default function InteractiveChart() {
+   });
+ 
+   return (
+-    <div style={{ marginTop: 16, display: 'flex', gap: 18, alignItems: 'center', justifyContent: 'center', padding: 16, background: 'rgba(255,255,255,0.055)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 16, boxShadow: '0 18px 45px rgba(0,0,0,0.24)', flexWrap: 'wrap', maxWidth: '100%', overflow: 'hidden' }}>
++    <div style={{ marginTop: 16, display: 'flex', gap: 18, alignItems: 'center', justifyContent: 'center', padding: 16, background: 'rgba(42,33,68,0.055)', border: '1px solid rgba(42,33,68,0.1)', borderRadius: 16, boxShadow: '0 18px 45px rgba(0,0,0,0.24)', flexWrap: 'wrap', maxWidth: '100%', overflow: 'hidden' }}>
+       <svg width={200} height={200} viewBox="0 0 200 200" style={{ width: 'min(200px, 100%)', height: 'auto', flex: '0 1 200px' }}>
+-        <circle cx="100" cy="100" r="90" fill="rgba(255,255,255,0.05)" />
++        <circle cx="100" cy="100" r="90" fill="rgba(42,33,68,0.05)" />
+         {slices.map((s, i) => (
+           <path key={s.seg.key} d={s.path} fill={s.seg.color} opacity={active && active !== s.seg.key ? 0.45 : 1} style={{ transition: 'opacity 200ms' }} onClick={() => setActive(s.seg.key)} />
+         ))}
+-        <circle cx="100" cy="100" r="36" fill="#08111f" />
+-        <text x="100" y="105" textAnchor="middle" style={{ fontWeight: 800, fill: '#f8fafc', fontSize: active ? 11 : 14 }}>{active ? segments.find(s => s.key === active)?.label : 'Tasks'}</text>
++        <circle cx="100" cy="100" r="36" fill="#2A2144" />
++        <text x="100" y="105" textAnchor="middle" style={{ fontWeight: 800, fill: '#2A2144', fontSize: active ? 11 : 14 }}>{active ? segments.find(s => s.key === active)?.label : 'Tasks'}</text>
+       </svg>
+ 
+       <div style={{ minWidth: 0, flex: '1 1 220px', maxWidth: '100%' }}>
+         <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 8, flexWrap: 'wrap' }}>
+           {segments.map(s => (
+-            <button key={s.key} onClick={() => setActive(active === s.key ? null : s.key)} style={{ display: 'flex', gap: 8, alignItems: 'center', padding: '7px 9px', borderRadius: 10, background: active === s.key ? 'rgba(255,255,255,0.12)' : 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', cursor: 'pointer', color: '#f8fafc' }}>
++            <button key={s.key} onClick={() => setActive(active === s.key ? null : s.key)} style={{ display: 'flex', gap: 8, alignItems: 'center', padding: '7px 9px', borderRadius: 10, background: active === s.key ? 'rgba(42,33,68,0.12)' : 'rgba(42,33,68,0.04)', border: '1px solid rgba(42,33,68,0.08)', cursor: 'pointer', color: '#2A2144' }}>
+               <span style={{ width: 12, height: 12, borderRadius: 6, background: s.color, display: 'inline-block' }} />
+               <span style={{ fontWeight: 600 }}>{s.label}</span>
+-              <span style={{ color: '#9fb0c7', marginLeft: 6 }}>{s.value}%</span>
++              <span style={{ color: '#5E5680', marginLeft: 6 }}>{s.value}%</span>
+             </button>
+           ))}
+         </div>
+ 
+         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+-          <button onClick={() => setActive(null)} style={{ padding: '9px 13px', borderRadius: 10, background: 'rgba(255,255,255,0.06)', color: '#e2e8f0', border: '1px solid rgba(255,255,255,0.1)' }}>Reset</button>
+-          <button onClick={goToAnalytics} style={{ padding: '9px 13px', borderRadius: 10, background: 'linear-gradient(135deg,#67e8f9,#a3e635)', color: '#06111c', fontWeight: 800, border: 'none' }}>Open Analytics</button>
++          <button onClick={() => setActive(null)} style={{ padding: '9px 13px', borderRadius: 10, background: 'rgba(42,33,68,0.06)', color: '#3A3058', border: '1px solid rgba(42,33,68,0.1)' }}>Reset</button>
++          <button onClick={goToAnalytics} style={{ padding: '9px 13px', borderRadius: 10, background: 'linear-gradient(135deg,#A67BE6,#C4AAF1)', color: '#2A2144', fontWeight: 800, border: 'none' }}>Open Analytics</button>
+         </div>
+ 
+         {active && (
+-          <div style={{ marginTop: 10, padding: 12, background: 'rgba(8,17,31,0.7)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 12 }}>
+-            <strong style={{ color: '#f8fafc' }}>{segments.find(s => s.key === active)?.label}</strong>
+-            <p style={{ margin: 0, color: '#9fb0c7' }}>This segment represents {segments.find(s => s.key === active)?.value}% of tasks. Click "Open Analytics" for deeper insights.</p>
++          <div style={{ marginTop: 10, padding: 12, background: 'rgba(230,226,242,0.7)', border: '1px solid rgba(42,33,68,0.08)', borderRadius: 12 }}>
++            <strong style={{ color: '#2A2144' }}>{segments.find(s => s.key === active)?.label}</strong>
++            <p style={{ margin: 0, color: '#5E5680' }}>This segment represents {segments.find(s => s.key === active)?.value}% of tasks. Click "Open Analytics" for deeper insights.</p>
+           </div>
+         )}
+       </div>
+diff --git a/src/components/ProductLogo.tsx b/src/components/ProductLogo.tsx
+index c3cfd5c..f028bc7 100644
+--- a/src/components/ProductLogo.tsx
++++ b/src/components/ProductLogo.tsx
+@@ -18,7 +18,7 @@ export default function ProductLogo({ className }: { className?: string }) {
+           (e.currentTarget as HTMLImageElement).style.display = 'none';
+           const fallback = document.createElement('span');
+           fallback.textContent = 'NextGenTask';
+-          fallback.style.cssText = "color: #2f8fe9; font-weight: 700; font-size: 2rem; line-height: 1; letter-spacing: -0.02em; font-family: 'DM Sans', sans-serif;";
++          fallback.style.cssText = "color: #2f8fe9; font-weight: 700; font-size: 2rem; line-height: 1; letter-spacing: -0.02em; font-family: 'Plus Jakarta Sans', sans-serif;";
+           e.currentTarget.parentElement?.insertBefore(fallback, e.currentTarget);
+         }}
+       />
+@@ -29,7 +29,7 @@ export default function ProductLogo({ className }: { className?: string }) {
+           fontSize: '0.9rem',
+           textTransform: 'uppercase',
+           letterSpacing: '0.04em',
+-          fontFamily: "'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial",
++          fontFamily: "'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial",
+         }}
+       >
+         BE ORGANIZED
+diff --git a/src/styles/tailwind.css b/src/styles/tailwind.css
+index 7ae3bdb..489d9dd 100644
+--- a/src/styles/tailwind.css
++++ b/src/styles/tailwind.css
+@@ -1,26 +1,27 @@
++@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+ @tailwind base;
+ @tailwind components;
+ @tailwind utilities;
+ 
+-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+ 
++/* Palette: deep cocoa surfaces, burnt-orange accent, warm cream text */
+ :root {
+-  --bg-primary: #080C18;
+-  --bg-secondary: #0D1225;
+-  --bg-card: #111827;
+-  --bg-card-hover: #151E30;
+-  --accent-cyan: #00D4FF;
+-  --accent-cyan-dim: rgba(0, 212, 255, 0.12);
+-  --accent-amber: #F59E0B;
+-  --accent-amber-dim: rgba(245, 158, 11, 0.12);
+-  --accent-violet: #7C3AED;
+-  --text-primary: #F0F4FF;
+-  --text-secondary: #94A3B8;
+-  --text-muted: #4B5E7A;
+-  --border-subtle: rgba(255, 255, 255, 0.07);
+-  --border-glow: rgba(0, 212, 255, 0.25);
+-  --glow-cyan: 0 0 40px rgba(0, 212, 255, 0.15);
+-  --glow-amber: 0 0 40px rgba(245, 158, 11, 0.15);
++  --bg-primary: #D8D2EA;
++  --bg-secondary: #E6E2F2;
++  --bg-card: #F6F4FB;
++  --bg-card-hover: #FFFFFF;
++  --accent-cyan: #8A57D6;            /* name kept for compatibility; now the orange accent */
++  --accent-cyan-dim: rgba(138,87,214,0.14);
++  --accent-amber: #A67BE6;
++  --accent-amber-dim: rgba(166,123,230,0.14);
++  --accent-violet: #6D3FBF;
++  --text-primary: #2A2144;
++  --text-secondary: #5E5680;
++  --text-muted: #8A83A8;
++  --border-subtle: rgba(138,87,214,0.2);
++  --border-glow: rgba(138,87,214,0.5);
++  --glow-cyan: 0 12px 40px rgba(90,70,150,0.35);
++  --glow-amber: 0 12px 40px rgba(90,70,150,0.35);
+ }
+ 
+ html {
+@@ -32,18 +33,26 @@ html {
+ }
+ 
+ body {
+-  font-family: 'DM Sans', sans-serif;
++  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+   background-color: var(--bg-primary);
+   color: var(--text-primary);
+   -webkit-font-smoothing: antialiased;
++  background-attachment: fixed;
+   -moz-osx-font-smoothing: grayscale;
+   overflow-x: hidden;
+ }
+ 
+-h1, h2, h3, h4, h5, h6 {
+-  font-family: 'Plus Jakarta Sans', sans-serif;
++h1, h2, h3, h4, h5, h6, .font-jakarta {
++  font-family: 'Inter Tight', 'Plus Jakarta Sans', system-ui, sans-serif;
++  font-weight: 700;
++}
++
++h1, h2, h3 {
++  letter-spacing: -0.035em;
++  line-height: 1.02;
+ }
+ 
++
+ ::-webkit-scrollbar {
+   width: 6px;
+ }
+@@ -51,7 +60,7 @@ h1, h2, h3, h4, h5, h6 {
+   background: var(--bg-primary);
+ }
+ ::-webkit-scrollbar-thumb {
+-  background: var(--text-muted);
++  background: #B9B0D6;
+   border-radius: 3px;
+ }
+ ::-webkit-scrollbar-thumb:hover {
+@@ -70,13 +79,13 @@ h1, h2, h3, h4, h5, h6 {
+ }
+ 
+ @keyframes pulseGlow {
+-  0%, 100% { box-shadow: 0 0 20px rgba(0, 212, 255, 0.2); }
+-  50% { box-shadow: 0 0 40px rgba(0, 212, 255, 0.5); }
++  0%, 100% { box-shadow: 0 0 20px rgba(138,87,214,0.2); }
++  50% { box-shadow: 0 0 40px rgba(138,87,214,0.5); }
+ }
+ 
+ @keyframes pulseAmber {
+-  0%, 100% { box-shadow: 0 0 20px rgba(245, 158, 11, 0.2); }
+-  50% { box-shadow: 0 0 40px rgba(245, 158, 11, 0.5); }
++  0%, 100% { box-shadow: 0 0 20px rgba(166,123,230,0.2); }
++  50% { box-shadow: 0 0 40px rgba(166,123,230,0.5); }
+ }
+ 
+ @keyframes spinSlow {
+@@ -158,7 +167,7 @@ h1, h2, h3, h4, h5, h6 {
+ }
+ 
+ .gradient-text {
+-  background: linear-gradient(135deg, #00D4FF 0%, #7C3AED 50%, #F59E0B 100%);
++  background: linear-gradient(135deg, #8A57D6 0%, #6D3FBF 50%, #A67BE6 100%);
+   background-size: 200% auto;
+   -webkit-background-clip: text;
+   -webkit-text-fill-color: transparent;
+@@ -167,21 +176,21 @@ h1, h2, h3, h4, h5, h6 {
+ }
+ 
+ .gradient-text-cyan {
+-  background: linear-gradient(135deg, #00D4FF, #38BDF8);
++  background: linear-gradient(135deg, #8A57D6, #A67BE6);
+   -webkit-background-clip: text;
+   -webkit-text-fill-color: transparent;
+   background-clip: text;
+ }
+ 
+ .gradient-text-amber {
+-  background: linear-gradient(135deg, #F59E0B, #FCD34D);
++  background: linear-gradient(135deg, #A67BE6, #B79BEE);
+   -webkit-background-clip: text;
+   -webkit-text-fill-color: transparent;
+   background-clip: text;
+ }
+ 
+ .glass-card {
+-  background: rgba(17, 24, 39, 0.7);
++  background: rgba(246,244,251,0.7);
+   backdrop-filter: blur(16px);
+   -webkit-backdrop-filter: blur(16px);
+   border: 1px solid var(--border-subtle);
+@@ -192,17 +201,17 @@ h1, h2, h3, h4, h5, h6 {
+ }
+ 
+ .glass-card-hover:hover {
+-  background: rgba(21, 30, 48, 0.9);
++  background: rgba(255,255,255,0.9);
+   border-color: var(--border-glow);
+   transform: translateY(-4px);
+   box-shadow: var(--glow-cyan);
+ }
+ 
+ .btn-primary {
+-  background: linear-gradient(135deg, #00B4D8, #00D4FF);
++  background: linear-gradient(135deg, #8A57D6, #8A57D6);
+   background-size: 200% 200%;
+-  color: #080C18;
+-  font-family: 'Plus Jakarta Sans', sans-serif;
++  color: #D8D2EA;
++  font-family: 'Inter Tight', 'Plus Jakarta Sans', system-ui, sans-serif;
+   font-weight: 700;
+   font-size: 0.9rem;
+   letter-spacing: 0.01em;
+@@ -222,7 +231,7 @@ h1, h2, h3, h4, h5, h6 {
+   content: '';
+   position: absolute;
+   inset: 0;
+-  background: linear-gradient(135deg, #00D4FF, #7C3AED);
++  background: linear-gradient(135deg, #8A57D6, #6D3FBF);
+   background-size: 200% 200%;
+   opacity: 0;
+   transition: opacity 0.3s ease-in-out;
+@@ -234,7 +243,7 @@ h1, h2, h3, h4, h5, h6 {
+ }
+ 
+ .btn-primary:hover {
+-  box-shadow: 0 0 32px rgba(0, 212, 255, 0.55), 0 0 60px rgba(0, 212, 255, 0.2);
++  box-shadow: 0 0 32px rgba(138,87,214,0.55), 0 0 60px rgba(138,87,214,0.2);
+   transform: translateY(-2px) scale(1.03);
+ }
+ 
+@@ -258,12 +267,12 @@ h1, h2, h3, h4, h5, h6 {
+ .btn-secondary {
+   background: transparent;
+   color: var(--text-primary);
+-  font-family: 'Plus Jakarta Sans', sans-serif;
++  font-family: 'Inter Tight', 'Plus Jakarta Sans', system-ui, sans-serif;
+   font-weight: 600;
+   font-size: 0.9rem;
+   padding: 13px 28px;
+   border-radius: 12px;
+-  border: 1px solid rgba(255, 255, 255, 0.15);
++  border: 1px solid rgba(42,33,68,0.15);
+   cursor: pointer;
+   transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+   display: inline-flex;
+@@ -276,7 +285,7 @@ h1, h2, h3, h4, h5, h6 {
+   color: var(--accent-cyan);
+   background: var(--accent-cyan-dim);
+   transform: translateY(-2px) scale(1.03);
+-  box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
++  box-shadow: 0 0 20px rgba(138,87,214,0.2);
+ }
+ 
+ .section-label {
+@@ -285,9 +294,9 @@ h1, h2, h3, h4, h5, h6 {
+   gap: 8px;
+   padding: 6px 14px;
+   border-radius: 100px;
+-  border: 1px solid rgba(0, 212, 255, 0.25);
+-  background: rgba(0, 212, 255, 0.08);
+-  font-family: 'Plus Jakarta Sans', sans-serif;
++  border: 1px solid rgba(138,87,214,0.25);
++  background: rgba(138,87,214,0.08);
++  font-family: 'Inter Tight', 'Plus Jakarta Sans', system-ui, sans-serif;
+   font-size: 0.72rem;
+   font-weight: 700;
+   letter-spacing: 0.1em;
+@@ -297,7 +306,7 @@ h1, h2, h3, h4, h5, h6 {
+ }
+ 
+ .section-title {
+-  font-family: 'Plus Jakarta Sans', sans-serif;
++  font-family: 'Inter Tight', 'Plus Jakarta Sans', system-ui, sans-serif;
+   font-weight: 800;
+   line-height: 1.15;
+   letter-spacing: -0.03em;
+@@ -348,15 +357,15 @@ h1, h2, h3, h4, h5, h6 {
+ }
+ 
+ .orb-cyan {
+-  background: radial-gradient(circle, rgba(0, 212, 255, 0.18) 0%, transparent 70%);
++  background: radial-gradient(circle, rgba(138,87,214,0.18) 0%, transparent 70%);
+ }
+ 
+ .orb-violet {
+-  background: radial-gradient(circle, rgba(124, 58, 237, 0.15) 0%, transparent 70%);
++  background: radial-gradient(circle, rgba(109,63,191,0.15) 0%, transparent 70%);
+ }
+ 
+ .orb-amber {
+-  background: radial-gradient(circle, rgba(245, 158, 11, 0.12) 0%, transparent 70%);
++  background: radial-gradient(circle, rgba(166,123,230,0.12) 0%, transparent 70%);
+ }
+ 
+ .service-card {
+@@ -373,7 +382,7 @@ h1, h2, h3, h4, h5, h6 {
+   content: '';
+   position: absolute;
+   inset: 0;
+-  background: linear-gradient(135deg, rgba(0,212,255,0.04) 0%, rgba(124,58,237,0.04) 50%, rgba(245,158,11,0.04) 100%);
++  background: linear-gradient(135deg, rgba(138,87,214,0.04) 0%, rgba(109,63,191,0.04) 50%, rgba(166,123,230,0.04) 100%);
+   background-size: 200% 200%;
+   opacity: 0;
+   transition: opacity 0.3s ease-in-out;
+@@ -387,9 +396,9 @@ h1, h2, h3, h4, h5, h6 {
+ }
+ 
+ .service-card:hover {
+-  border-color: rgba(0, 212, 255, 0.45);
++  border-color: rgba(138,87,214,0.45);
+   transform: translateY(-8px);
+-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 30px rgba(0, 212, 255, 0.18), 0 0 60px rgba(0, 212, 255, 0.08);
++  box-shadow: 0 24px 60px rgba(0, 0, 0,0.45), 0 0 30px rgba(138,87,214,0.18), 0 0 60px rgba(138,87,214,0.08);
+ }
+ 
+ .service-card:hover .service-img {
+@@ -418,7 +427,7 @@ h1, h2, h3, h4, h5, h6 {
+ }
+ 
+ .achievement-card:hover {
+-  border-color: rgba(245, 158, 11, 0.3);
++  border-color: rgba(166,123,230,0.3);
+   box-shadow: var(--glow-amber);
+   transform: translateY(-4px);
+ }
+@@ -432,8 +441,8 @@ h1, h2, h3, h4, h5, h6 {
+ }
+ 
+ .founder-card:hover {
+-  border-color: rgba(0, 212, 255, 0.4);
+-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 30px rgba(0, 212, 255, 0.15), 0 0 60px rgba(124, 58, 237, 0.08);
++  border-color: rgba(138,87,214,0.4);
++  box-shadow: 0 20px 50px rgba(0, 0, 0,0.4), 0 0 30px rgba(138,87,214,0.15), 0 0 60px rgba(109,63,191,0.08);
+   transform: translateY(-6px);
+ }
+ 
+@@ -444,7 +453,7 @@ h1, h2, h3, h4, h5, h6 {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+-  font-family: 'Plus Jakarta Sans', sans-serif;
++  font-family: 'Inter Tight', 'Plus Jakarta Sans', system-ui, sans-serif;
+   font-weight: 800;
+   font-size: 1.4rem;
+   margin-bottom: 16px;
+@@ -453,11 +462,11 @@ h1, h2, h3, h4, h5, h6 {
+ 
+ .founder-card:hover .founder-avatar {
+   transform: scale(1.1);
+-  box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.35), 0 0 0 6px rgba(124, 58, 237, 0.18), 0 0 24px rgba(0, 212, 255, 0.3);
++  box-shadow: 0 0 0 3px rgba(138,87,214,0.35), 0 0 0 6px rgba(109,63,191,0.18), 0 0 24px rgba(138,87,214,0.3);
+ }
+ 
+ .nav-link {
+-  font-family: 'DM Sans', sans-serif;
++  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+   font-size: 0.875rem;
+   font-weight: 500;
+   color: var(--text-secondary);
+@@ -487,7 +496,7 @@ h1, h2, h3, h4, h5, h6 {
+ }
+ 
+ .stat-number {
+-  font-family: 'Plus Jakarta Sans', sans-serif;
++  font-family: 'Inter Tight', 'Plus Jakarta Sans', system-ui, sans-serif;
+   font-weight: 800;
+   font-size: 2.5rem;
+   letter-spacing: -0.04em;
+@@ -497,11 +506,11 @@ h1, h2, h3, h4, h5, h6 {
+ 
+ .input-field {
+   width: 100%;
+-  background: rgba(255, 255, 255, 0.04);
++  background: rgba(42,33,68,0.04);
+   border: 1px solid var(--border-subtle);
+   border-radius: 12px;
+   padding: 14px 18px;
+-  font-family: 'DM Sans', sans-serif;
++  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+   font-size: 0.9rem;
+   color: var(--text-primary);
+   outline: none;
+@@ -514,8 +523,8 @@ h1, h2, h3, h4, h5, h6 {
+ 
+ .input-field:focus {
+   border-color: var(--accent-cyan);
+-  background: rgba(0, 212, 255, 0.04);
+-  box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
++  background: rgba(138,87,214,0.04);
++  box-shadow: 0 0 0 3px rgba(138,87,214,0.1);
+ }
+ 
+ textarea.input-field {
+@@ -546,4 +555,214 @@ textarea.input-field {
+   .section-title {
+     font-size: 2rem !important;
+   }
+-}
+\ No newline at end of file
++}
++
++
++/* ── Lavender style: soft gradient sky, white pills, lilac accents ── */
++body {
++  background-color: #D6D0E9;
++  background-image:
++    radial-gradient(ellipse 55% 50% at 78% 42%, #F5F3FA 0%, rgba(245, 243, 250, 0) 70%),
++    radial-gradient(ellipse 45% 40% at 100% 100%, #E1EDF9 0%, rgba(225, 237, 249, 0) 70%),
++    linear-gradient(135deg, #D0CAE5 0%, #D8D3EA 45%, #EAE7F4 100%);
++  background-attachment: fixed;
++}
++
++/* glossy lilac cables sweeping across every page */
++body::before {
++  content: '';
++  position: fixed;
++  inset: 0;
++  z-index: 0;
++  pointer-events: none;
++  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='none' fill='none' stroke-linecap='round'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23FFFFFF'/%3E%3Cstop offset='0.5' stop-color='%23B58BF0'/%3E%3Cstop offset='1' stop-color='%23FFFFFF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M860 150C1040 110 1160 130 1280 120' stroke='url(%23g)' stroke-width='3'/%3E%3Cpath d='M1020 230C1180 190 1330 280 1250 400C1180 520 1130 600 1250 640C1330 665 1400 560 1500 470' stroke='%23B58BF0' stroke-width='3' stroke-opacity='0.8'/%3E%3Cpath d='M1180 -20C1330 60 1440 150 1480 240' stroke='%23B58BF0' stroke-width='3' stroke-opacity='0.7'/%3E%3Cpath d='M1480 420C1300 640 1100 780 880 800' stroke='%23C9A6F5' stroke-width='3' stroke-opacity='0.75'/%3E%3C/svg%3E");
++  background-size: 100% 100%;
++  background-repeat: no-repeat;
++}
++
++/* frosted lilac glass shapes, like the 3D forms in the reference */
++body::after {
++  content: '';
++  position: fixed;
++  right: 8vw;
++  bottom: -12vh;
++  width: 30vw;
++  height: 30vw;
++  max-width: 460px;
++  max-height: 460px;
++  border-radius: 50%;
++  z-index: 0;
++  pointer-events: none;
++  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.55), rgba(166, 123, 230, 0.35) 60%, rgba(166, 123, 230, 0.12));
++  border: 1px solid rgba(138, 87, 214, 0.25);
++  opacity: 0.55;
++}
++
++/* sections show the page gradient instead of flat fills */
++section {
++  background: transparent !important;
++}
++
++.gradient-text,
++.gradient-text-cyan,
++.gradient-text-amber {
++  background: none;
++  -webkit-text-fill-color: currentColor;
++  color: var(--accent-cyan);
++  animation: none;
++}
++
++/* white pill buttons */
++.btn-primary,
++.btn-secondary {
++  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
++  font-weight: 600;
++  letter-spacing: 0;
++  border-radius: 999px;
++  padding: 13px 28px;
++  white-space: nowrap;
++}
++
++.btn-primary {
++  background: #FFFFFF;
++  color: var(--text-primary);
++  box-shadow: 0 6px 20px rgba(90, 70, 150, 0.14);
++}
++
++.btn-primary::before {
++  display: none;
++}
++
++.btn-primary:hover {
++  background: #F4EEFE;
++  box-shadow: 0 10px 28px rgba(90, 70, 150, 0.22);
++  transform: translateY(-1px);
++}
++
++.btn-secondary {
++  background: rgba(255, 255, 255, 0.35);
++  color: var(--text-primary);
++  border: 1px solid rgba(138, 87, 214, 0.3);
++}
++
++.btn-secondary:hover {
++  background: rgba(255, 255, 255, 0.7);
++  color: var(--text-primary);
++  border-color: rgba(138, 87, 214, 0.5);
++  box-shadow: none;
++  transform: translateY(-1px);
++}
++
++.section-label {
++  text-transform: none;
++  letter-spacing: 0;
++  font-size: 0.9rem;
++  font-weight: 600;
++  color: var(--accent-cyan);
++  border: 1px solid rgba(138, 87, 214, 0.25);
++  background: rgba(255, 255, 255, 0.55);
++}
++
++.section-title {
++  font-family: 'Inter Tight', 'Plus Jakarta Sans', system-ui, sans-serif;
++  font-weight: 700;
++  letter-spacing: -0.035em;
++  line-height: 1.02;
++}
++
++.stat-number {
++  font-weight: 700;
++  letter-spacing: -0.03em;
++}
++
++/* frosted white cards */
++.glass-card,
++.service-card,
++.achievement-card,
++.founder-card {
++  background: rgba(255, 255, 255, 0.55);
++  backdrop-filter: blur(14px);
++  -webkit-backdrop-filter: blur(14px);
++  border: 1px solid rgba(255, 255, 255, 0.75);
++  border-radius: 24px;
++  box-shadow: 0 10px 34px rgba(90, 70, 150, 0.1);
++}
++
++.service-card::after {
++  display: none;
++}
++
++.glass-card-hover:hover,
++.service-card:hover,
++.achievement-card:hover,
++.founder-card:hover {
++  background: rgba(255, 255, 255, 0.78);
++  border-color: rgba(138, 87, 214, 0.35);
++  box-shadow: 0 18px 44px rgba(90, 70, 150, 0.18);
++  transform: translateY(-3px);
++}
++
++.founder-avatar {
++  border-radius: 999px;
++}
++
++.founder-card:hover .founder-avatar {
++  transform: none;
++  box-shadow: 0 0 0 2px rgba(138, 87, 214, 0.4);
++}
++
++.input-field {
++  background: rgba(255, 255, 255, 0.6);
++  border: 1px solid rgba(138, 87, 214, 0.18);
++  border-radius: 14px;
++  color: var(--text-primary);
++}
++
++.input-field:focus {
++  border-color: var(--accent-cyan);
++  background: #FFFFFF;
++  box-shadow: 0 0 0 3px rgba(138, 87, 214, 0.15);
++}
++
++.nav-link::after {
++  height: 2px;
++}
++
++.partner-logo {
++  filter: grayscale(100%) opacity(0.6);
++}
++
++.partner-logo:hover {
++  filter: none;
++}
++
++.orb {
++  opacity: 0.5;
++}
++
++/* white pill navigation, like the reference */
++header nav {
++  background: #FFFFFF;
++  border-radius: 999px;
++  padding: 6px 10px;
++  box-shadow: 0 8px 24px rgba(90, 70, 150, 0.12);
++}
++
++header, main, footer, section {
++  position: relative;
++  z-index: 1;
++}
++
++header {
++  position: fixed;
++}
++
++header nav {
++  margin-left: 1.25rem !important;
++  gap: 0 !important;
++}
++
++header nav .nav-link {
++  font-size: 0.9rem !important;
++  padding: 8px 13px !important;
++}
+diff --git a/tailwind.config.js b/tailwind.config.js
+index 440c075..51bed00 100644
+--- a/tailwind.config.js
++++ b/tailwind.config.js
+@@ -8,31 +8,31 @@ module.exports = {
+   theme: {
+     extend: {
+       fontFamily: {
+-        jakarta: ['Plus Jakarta Sans', 'sans-serif'],
+-        dm: ['DM Sans', 'sans-serif'],
++        jakarta: ['Inter Tight', 'Georgia', 'serif'],
++        dm: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+       },
+       colors: {
+         bg: {
+-          primary: '#080C18',
+-          secondary: '#0D1225',
+-          card: '#111827',
++          primary: '#D8D2EA',
++          secondary: '#E6E2F2',
++          card: '#F6F4FB',
+         },
+         accent: {
+-          cyan: '#00D4FF',
+-          amber: '#F59E0B',
+-          violet: '#7C3AED',
++          cyan: '#8A57D6',
++          amber: '#A67BE6',
++          violet: '#6D3FBF',
+         },
+         brand: {
+-          text: '#F0F4FF',
+-          secondary: '#94A3B8',
+-          muted: '#4B5E7A',
++          text: '#2A2144',
++          secondary: '#5E5680',
++          muted: '#8A83A8',
+         },
+       },
+       backgroundImage: {
+         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+-        'gradient-hero': 'linear-gradient(135deg, #080C18 0%, #0D1225 50%, #080C18 100%)',
+-        'gradient-cyan': 'linear-gradient(135deg, #00B4D8, #00D4FF)',
+-        'gradient-card': 'linear-gradient(135deg, rgba(0,212,255,0.08), rgba(124,58,237,0.08))',
++        'gradient-hero': 'linear-gradient(135deg, #D8D2EA 0%, #E6E2F2 50%, #D8D2EA 100%)',
++        'gradient-cyan': 'linear-gradient(135deg, #8A57D6, #8A57D6)',
++        'gradient-card': 'linear-gradient(135deg, rgba(138,87,214,0.08), rgba(109,63,191,0.08))',
+       },
+       animation: {
+         'float': 'floatY 6s ease-in-out infinite',
+@@ -52,8 +52,8 @@ module.exports = {
+           '50%': { transform: 'translateY(-8px)' },
+         },
+         pulseGlow: {
+-          '0%, 100%': { boxShadow: '0 0 20px rgba(0, 212, 255, 0.2)' },
+-          '50%': { boxShadow: '0 0 40px rgba(0, 212, 255, 0.5)' },
++          '0%, 100%': { boxShadow: '0 0 20px rgba(138,87,214,0.2)' },
++          '50%': { boxShadow: '0 0 40px rgba(138,87,214,0.5)' },
+         },
+         spinSlow: {
+           from: { transform: 'rotate(0deg)' },
+@@ -69,14 +69,14 @@ module.exports = {
+         },
+       },
+       boxShadow: {
+-        'glow-cyan': '0 0 40px rgba(0, 212, 255, 0.15)',
+-        'glow-amber': '0 0 40px rgba(245, 158, 11, 0.15)',
+-        'glow-violet': '0 0 40px rgba(124, 58, 237, 0.15)',
+-        'card': '0 8px 32px rgba(0, 0, 0, 0.3)',
+-        'card-hover': '0 24px 60px rgba(0, 0, 0, 0.4)',
++        'glow-cyan': '0 0 40px rgba(138,87,214,0.15)',
++        'glow-amber': '0 0 40px rgba(166,123,230,0.15)',
++        'glow-violet': '0 0 40px rgba(109,63,191,0.15)',
++        'card': '0 8px 32px rgba(90,70,150,0.35)',
++        'card-hover': '0 24px 60px rgba(90,70,150,0.45)',
+       },
+       borderRadius: {
+-        '2xl': '1rem',
++        '2xl': '0.875rem',
+         '3xl': '1.5rem',
+         '4xl': '2rem',
+       },
+-- 
+2.43.0
+
+
+From cf9a94c7d0b04e3dcd25a6888f8117937d9eda18 Mon Sep 17 00:00:00 2001
+From: Claude <you@example.com>
+Date: Mon, 21 Dec 2026 14:39:01 +0000
+Subject: [PATCH 2/3] Replace Cybersecurity service with Tool Migration
+ Services (Jira/ADO/ServiceNow/JSM/Aha!)
+
+---
+ src/app/home-page/components/AboutSection.tsx    |  4 ++--
+ src/app/home-page/components/ServicesSection.tsx | 14 +++++++-------
+ src/app/home-page/page.tsx                       |  4 ++--
+ src/components/Footer.tsx                        |  2 +-
+ 4 files changed, 12 insertions(+), 12 deletions(-)
+
+diff --git a/src/app/home-page/components/AboutSection.tsx b/src/app/home-page/components/AboutSection.tsx
+index 08f7be0..0b0a805 100644
+--- a/src/app/home-page/components/AboutSection.tsx
++++ b/src/app/home-page/components/AboutSection.tsx
+@@ -123,7 +123,7 @@ export default function AboutSection() {
+                 Founded with a vision to revolutionize the IT industry, Quantum Vertex Solutions has grown to become a trusted partner for businesses seeking digital transformation.
+               </p>
+               <p className="text-base leading-relaxed" style={{ color: "var(--text-secondary)" }}>
+-                Our team of expert developers, designers, and strategists work collaboratively to deliver innovative solutions that drive growth and efficiency. We specialize in custom software development, cloud infrastructure, cybersecurity, and digital consulting.
++                Our team of expert developers, designers, and strategists work collaboratively to deliver innovative solutions that drive growth and efficiency. We specialize in custom software development, cloud infrastructure, tool migration, and digital consulting.
+               </p>
+             </div>
+ 
+@@ -132,7 +132,7 @@ export default function AboutSection() {
+               {[
+               { icon: "ShieldCheckIcon", text: "Custom Software Development" },
+               { icon: "CloudIcon", text: "Cloud Infrastructure" },
+-              { icon: "LockClosedIcon", text: "Cybersecurity Solutions" },
++              { icon: "ArrowsRightLeftIcon", text: "Tool Migration Services" },
+               { icon: "ChartBarIcon", text: "Digital Consulting" }].
+               map((item) =>
+               <div
+diff --git a/src/app/home-page/components/ServicesSection.tsx b/src/app/home-page/components/ServicesSection.tsx
+index 6301617..3baf146 100644
+--- a/src/app/home-page/components/ServicesSection.tsx
++++ b/src/app/home-page/components/ServicesSection.tsx
+@@ -26,14 +26,14 @@ const services = [
+   tags: ["AWS", "Azure", "GCP", "DevOps"]
+ },
+ {
+-  id: "security",
+-  title: "Cybersecurity Services",
+-  description: "Comprehensive security solutions to protect your data, infrastructure, and digital assets from evolving threats.",
+-  image: "https://img.rocket.new/generatedImages/rocket_gen_img_17f1bcdf4-1772611888038.png",
+-  alt: "Digital security lock and data protection technology visualization",
+-  icon: "ShieldCheckIcon",
++  id: "migration",
++  title: "Tool Migration Services",
++  description: "Seamless, data-safe migrations between Jira, Azure Boards (ADO), ServiceNow, JSM and Aha! that preserve your history, workflows and integrations.",
++  image: "/assets/images/kanban_board_preview_1780221228339.png",
++  alt: "Kanban board view representing work items migrated between project and service management tools",
++  icon: "ArrowsRightLeftIcon",
+   color: "#A67BE6",
+-  tags: ["Penetration Testing", "SOC", "Compliance"]
++  tags: ["Jira to ADO", "ServiceNow to ADO", "ServiceNow to Jira", "JSM to Aha!"]
+ },
+ {
+   id: "analytics",
+diff --git a/src/app/home-page/page.tsx b/src/app/home-page/page.tsx
+index 4d15eb5..a040631 100644
+--- a/src/app/home-page/page.tsx
++++ b/src/app/home-page/page.tsx
+@@ -6,13 +6,13 @@ import HomePageInteractive from "./components/HomePageInteractive";
+ export const metadata: Metadata = {
+   title: "qvs",
+   description:
+-    "Quantum Vertex Solutions is Bangalore's premier IT partner delivering custom software development, cloud computing, cybersecurity, AI/ML, and digital transformation services.",
++    "Quantum Vertex Solutions is Bangalore's premier IT partner delivering custom software development, cloud computing, Jira/ADO/ServiceNow tool migration, AI/ML, and digital transformation services.",
+   keywords: [
+     "Quantum Vertex Solutions",
+     "IT company Bangalore",
+     "custom software development India",
+     "cloud computing services",
+-    "cybersecurity Bangalore",
++    "Jira ADO ServiceNow migration",
+     "digital transformation",
+     "mobile app development",
+     "AI machine learning",
+diff --git a/src/components/Footer.tsx b/src/components/Footer.tsx
+index d342bb0..2cf22e5 100644
+--- a/src/components/Footer.tsx
++++ b/src/components/Footer.tsx
+@@ -17,7 +17,7 @@ export default function Footer() {
+   const services = [
+     "Custom Software Development",
+     "Cloud Computing",
+-    "Cybersecurity",
++    "Tool Migration Services",
+     "Data Analytics",
+     "Mobile Development",
+     "AI & Machine Learning",
+-- 
+2.43.0
+
+
+From 960627c47558ee19e11146df64b838a89a57d3a7 Mon Sep 17 00:00:00 2001
+From: Claude <you@example.com>
+Date: Tue, 22 Dec 2026 11:03:18 +0000
+Subject: [PATCH 3/3] Add 3D animated layer: WebGL glass shapes/cables,
+ scroll+mouse parallax, 3D card tilt and reveals
+
+---
+ package-lock.json          |  60 ++++++-
+ package.json               |   4 +-
+ src/app/layout.tsx         |   2 +
+ src/components/Scene3D.tsx | 328 +++++++++++++++++++++++++++++++++++++
+ src/styles/tailwind.css    |  69 ++++----
+ 5 files changed, 424 insertions(+), 39 deletions(-)
+ create mode 100644 src/components/Scene3D.tsx
+
+diff --git a/package-lock.json b/package-lock.json
+index ec7a73c..12bf533 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -12,10 +12,12 @@
+         "@heroicons/react": "^2.2.0",
+         "@tailwindcss/forms": "^0.5.10",
+         "@tailwindcss/typography": "^0.5.16",
++        "@types/three": "^0.188.0",
+         "next": "^15.5.12",
+         "react": "19.0.3",
+         "react-dom": "19.0.3",
+-        "recharts": "^2.15.2"
++        "recharts": "^2.15.2",
++        "three": "^0.188.0"
+       },
+       "devDependencies": {
+         "@eslint/eslintrc": "^3",
+@@ -306,6 +308,12 @@
+         "webpack": ">=5.0.0"
+       }
+     },
++    "node_modules/@dimforge/rapier3d-compat": {
++      "version": "0.21.0",
++      "resolved": "https://registry.npmjs.org/@dimforge/rapier3d-compat/-/rapier3d-compat-0.21.0.tgz",
++      "integrity": "sha512-tCl1HPGwOhn5aCQbgqWbOH+Nx/5fnr3IPAnzQuR7zIhC/raqi2yxC6LhvZqjdI2El5hQgY5RDAwDrAjAi2FdPA==",
++      "license": "Apache-2.0"
++    },
+     "node_modules/@emnapi/core": {
+       "version": "1.9.2",
+       "resolved": "https://registry.npmjs.org/@emnapi/core/-/core-1.9.2.tgz",
+@@ -2088,6 +2096,12 @@
+         "tailwindcss": ">=3.0.0 || insiders || >=4.0.0-alpha.20 || >=4.0.0-beta.1"
+       }
+     },
++    "node_modules/@tweenjs/tween.js": {
++      "version": "23.1.3",
++      "resolved": "https://registry.npmjs.org/@tweenjs/tween.js/-/tween.js-23.1.3.tgz",
++      "integrity": "sha512-vJmvvwFxYuGnF2axRtPYocag6Clbb5YS7kLL+SO/TeVFzHqDIWrNKYtcsPMibjDx9O+bu+psAy9NKfWklassUA==",
++      "license": "MIT"
++    },
+     "node_modules/@tybys/wasm-util": {
+       "version": "0.10.1",
+       "resolved": "https://registry.npmjs.org/@tybys/wasm-util/-/wasm-util-0.10.1.tgz",
+@@ -2231,6 +2245,32 @@
+         "@types/react": "^19.0.0"
+       }
+     },
++    "node_modules/@types/stats.js": {
++      "version": "0.17.4",
++      "resolved": "https://registry.npmjs.org/@types/stats.js/-/stats.js-0.17.4.tgz",
++      "integrity": "sha512-jIBvWWShCvlBqBNIZt0KAshWpvSjhkwkEu4ZUcASoAvhmrgAUI2t1dXrjSL4xXVLB4FznPrIsX3nKXFl/Dt4vA==",
++      "license": "MIT"
++    },
++    "node_modules/@types/three": {
++      "version": "0.188.0",
++      "resolved": "https://registry.npmjs.org/@types/three/-/three-0.188.0.tgz",
++      "integrity": "sha512-3X6QHg/isN1e9lCVKr2nrKGTSYQ20j2qRn1YMDOJi1RK2fIpGarD6X6T5+s+o4Tr7Dl6Y4GG6fLKzS70UQTJzw==",
++      "license": "MIT",
++      "dependencies": {
++        "@dimforge/rapier3d-compat": "~0.21.0",
++        "@tweenjs/tween.js": "~23.1.3",
++        "@types/stats.js": "*",
++        "@types/webxr": ">=0.5.17",
++        "fflate": "~0.8.3",
++        "meshoptimizer": "~1.1.1"
++      }
++    },
++    "node_modules/@types/webxr": {
++      "version": "0.5.24",
++      "resolved": "https://registry.npmjs.org/@types/webxr/-/webxr-0.5.24.tgz",
++      "integrity": "sha512-h8fgEd/DpoS9CBrjEQXR+dIDraopAEfu4wYVNY2tEPwk60stPWhvZMf4Foo5FakuQ7HFZoa8WceaWFervK2Ovg==",
++      "license": "MIT"
++    },
+     "node_modules/@typescript-eslint/eslint-plugin": {
+       "version": "8.56.1",
+       "resolved": "https://registry.npmjs.org/@typescript-eslint/eslint-plugin/-/eslint-plugin-8.56.1.tgz",
+@@ -4948,6 +4988,12 @@
+         }
+       }
+     },
++    "node_modules/fflate": {
++      "version": "0.8.4",
++      "resolved": "https://registry.npmjs.org/fflate/-/fflate-0.8.4.tgz",
++      "integrity": "sha512-31zLjOeUJqsPvFbeH42HtJbWsD1yuoqmx8qkBr34rC7FbWbN8R8wdFydoXLcT2zM+LjOdXZxUQ6e7lcub5vuoQ==",
++      "license": "MIT"
++    },
+     "node_modules/file-entry-cache": {
+       "version": "6.0.1",
+       "resolved": "https://registry.npmjs.org/file-entry-cache/-/file-entry-cache-6.0.1.tgz",
+@@ -6431,6 +6477,12 @@
+         "node": ">= 8"
+       }
+     },
++    "node_modules/meshoptimizer": {
++      "version": "1.1.1",
++      "resolved": "https://registry.npmjs.org/meshoptimizer/-/meshoptimizer-1.1.1.tgz",
++      "integrity": "sha512-oRFNWJRDA/WTrVj7NWvqa5HqE1t9MYDj2VaWirQCzCCrAd2GHrqR/sQezCxiWATPNlKTcRaPRHPJwIRoPBAp5g==",
++      "license": "MIT"
++    },
+     "node_modules/micromatch": {
+       "version": "4.0.8",
+       "resolved": "https://registry.npmjs.org/micromatch/-/micromatch-4.0.8.tgz",
+@@ -8325,6 +8377,12 @@
+         "node": ">=0.8"
+       }
+     },
++    "node_modules/three": {
++      "version": "0.188.0",
++      "resolved": "https://registry.npmjs.org/three/-/three-0.188.0.tgz",
++      "integrity": "sha512-GaivmqgAanchd5Jcw3qV2BY6HwWjkJsYDIuG7MHFNAiVFqrJJjgUtZR+wfCNNIfoWb7pFGcI5nywzfeyvCamYg==",
++      "license": "MIT"
++    },
+     "node_modules/tiny-invariant": {
+       "version": "1.3.3",
+       "resolved": "https://registry.npmjs.org/tiny-invariant/-/tiny-invariant-1.3.3.tgz",
+diff --git a/package.json b/package.json
+index edf8328..b379192 100644
+--- a/package.json
++++ b/package.json
+@@ -53,10 +53,12 @@
+     "@heroicons/react": "^2.2.0",
+     "@tailwindcss/forms": "^0.5.10",
+     "@tailwindcss/typography": "^0.5.16",
++    "@types/three": "^0.188.0",
+     "next": "^15.5.12",
+     "react": "19.0.3",
+     "react-dom": "19.0.3",
+-    "recharts": "^2.15.2"
++    "recharts": "^2.15.2",
++    "three": "^0.188.0"
+   },
+   "devDependencies": {
+     "@eslint/eslintrc": "^3",
+diff --git a/src/app/layout.tsx b/src/app/layout.tsx
+index 6dc8cf1..3ae5a7e 100644
+--- a/src/app/layout.tsx
++++ b/src/app/layout.tsx
+@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from 'next';
+ import '../styles/index.css';
+ import Header from '../components/Header';
+ import Footer from '../components/Footer';
++import Scene3D from '../components/Scene3D';
+ 
+ export const viewport: Viewport = {
+   width: 'device-width',
+@@ -49,6 +50,7 @@ export default function RootLayout({
+       </head>
+       <body suppressHydrationWarning>
+         {/* Ensure no debug overlays or third-party components are rendering the 'N' button */}
++        <Scene3D />
+         <Header />
+         {children}
+         <Footer />
+diff --git a/src/components/Scene3D.tsx b/src/components/Scene3D.tsx
+new file mode 100644
+index 0000000..eb6c85a
+--- /dev/null
++++ b/src/components/Scene3D.tsx
+@@ -0,0 +1,328 @@
++'use client';
++
++import { useEffect, useRef } from 'react';
++import * as THREE from 'three';
++import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
++import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
++
++/**
++ * Site-wide 3D layer (visual only, no content):
++ *  - a fixed WebGL scene behind every page: frosted-glass shapes, glossy cables and
++ *    drifting particles that react to the mouse and to scrolling
++ *  - a 3D hover tilt for cards
++ * Respects prefers-reduced-motion and silently does nothing if WebGL is unavailable.
++ */
++export default function Scene3D() {
++  const mountRef = useRef<HTMLDivElement>(null);
++
++  // ───────────── WebGL scene ─────────────
++  useEffect(() => {
++    const mount = mountRef.current;
++    if (!mount) return;
++
++    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
++    const small = window.innerWidth < 768;
++
++    let renderer: THREE.WebGLRenderer;
++    try {
++      renderer = new THREE.WebGLRenderer({
++        antialias: !small,
++        alpha: true,
++        powerPreference: 'high-performance',
++      });
++    } catch {
++      return; // WebGL not available: the 2D design still works on its own
++    }
++
++    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.25 : 1.75));
++    renderer.setSize(window.innerWidth, window.innerHeight);
++    renderer.toneMapping = THREE.ACESFilmicToneMapping;
++    renderer.toneMappingExposure = 1.05;
++    renderer.domElement.style.cssText = 'width:100%;height:100%;display:block;';
++    mount.appendChild(renderer.domElement);
++
++    const scene = new THREE.Scene();
++    const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 100);
++    camera.position.set(0, 0, 16);
++
++    // Soft studio reflections make the glass read as glass
++    const pmrem = new THREE.PMREMGenerator(renderer);
++    const envTexture = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
++    scene.environment = envTexture;
++
++    scene.add(new THREE.HemisphereLight(0xffffff, 0xc9b6f2, 0.9));
++    const key = new THREE.DirectionalLight(0xffffff, 1.4);
++    key.position.set(5, 8, 8);
++    scene.add(key);
++    const rim = new THREE.PointLight(0xb58bf0, 30, 40);
++    rim.position.set(-6, -3, 6);
++    scene.add(rim);
++
++    // Materials
++    const glass = new THREE.MeshPhysicalMaterial({
++      color: 0xb48cf2,
++      metalness: 0.1,
++      roughness: 0.12,
++      clearcoat: 1,
++      clearcoatRoughness: 0.08,
++      transparent: true,
++      opacity: 0.82,
++      iridescence: 0.5,
++      iridescenceIOR: 1.3,
++    });
++    const frost = new THREE.MeshPhysicalMaterial({
++      color: 0xf1eaff,
++      roughness: 0.35,
++      clearcoat: 0.8,
++      transparent: true,
++      opacity: 0.9,
++    });
++    const crystal = new THREE.MeshPhysicalMaterial({
++      color: 0xc9a6f5,
++      roughness: 0.2,
++      metalness: 0.2,
++      clearcoat: 1,
++      flatShading: true,
++      transparent: true,
++      opacity: 0.88,
++    });
++    const cableMat = new THREE.MeshPhysicalMaterial({
++      color: 0xb27cf0,
++      roughness: 0.2,
++      clearcoat: 1,
++      emissive: 0x7a4bd0,
++      emissiveIntensity: 0.25,
++    });
++
++    const disposables: Array<{ dispose: () => void }> = [glass, frost, crystal, cableMat, envTexture, pmrem];
++    const world = new THREE.Group();
++    scene.add(world);
++
++    interface Floater {
++      mesh: THREE.Object3D;
++      base: THREE.Vector3;
++      speed: number;
++      amp: number;
++      spin: THREE.Vector3;
++      phase: number;
++    }
++    const floaters: Floater[] = [];
++
++    const addShape = (
++      geometry: THREE.BufferGeometry,
++      material: THREE.Material,
++      pos: [number, number, number],
++      opts: { speed?: number; amp?: number; spin?: [number, number, number]; rot?: [number, number, number] } = {}
++    ) => {
++      const mesh = new THREE.Mesh(geometry, material);
++      mesh.position.set(...pos);
++      if (opts.rot) mesh.rotation.set(...opts.rot);
++      world.add(mesh);
++      disposables.push(geometry);
++      floaters.push({
++        mesh,
++        base: new THREE.Vector3(...pos),
++        speed: opts.speed ?? 0.6,
++        amp: opts.amp ?? 0.35,
++        spin: new THREE.Vector3(...(opts.spin ?? [0.1, 0.15, 0])),
++        phase: Math.random() * Math.PI * 2,
++      });
++    };
++
++    addShape(new THREE.SphereGeometry(1.6, 64, 64), glass, [6.2, -0.6, -2], { spin: [0.05, 0.12, 0], amp: 0.4 });
++    addShape(new RoundedBoxGeometry(2.2, 2.2, 0.7, 4, 0.35), frost, [4.2, 0.5, -1], {
++      rot: [0.5, -0.6, 0.3],
++      spin: [0.08, 0.2, 0.05],
++    });
++    addShape(new THREE.ConeGeometry(1, 1.7, 3), crystal, [5.1, -2.6, 0], {
++      rot: [0.3, 0.4, 0.9],
++      spin: [0.2, 0.3, 0.1],
++      speed: 0.8,
++    });
++    addShape(new THREE.TorusGeometry(0.85, 0.28, 32, 96), glass, [-9, 4.3, -5], {
++      rot: [1.1, 0.4, 0],
++      spin: [0.15, 0.2, 0.05],
++    });
++    addShape(new THREE.IcosahedronGeometry(1.1, 0), crystal, [-8.4, -3.8, -3], { spin: [0.2, 0.25, 0.1] });
++    addShape(new THREE.OctahedronGeometry(0.55, 0), frost, [1.2, 3.8, -3], { spin: [0.3, 0.4, 0.1], speed: 0.9 });
++
++    // Glossy cables (tubes along smooth curves)
++    const addCable = (points: Array<[number, number, number]>, radius: number) => {
++      const curve = new THREE.CatmullRomCurve3(points.map((p) => new THREE.Vector3(...p)));
++      const geo = new THREE.TubeGeometry(curve, 220, radius, 10, false);
++      const mesh = new THREE.Mesh(geo, cableMat);
++      world.add(mesh);
++      disposables.push(geo);
++      return mesh;
++    };
++    const cableA = addCable(
++      [[1, 4, -2], [3.5, 3.2, -1], [6, 4.5, -2], [8.8, 2, -2], [7.6, -1, -1], [5, -3.2, -1], [7.8, -4.8, -2]],
++      0.05
++    );
++    const cableB = addCable(
++      [[-9.5, 0, -3], [-7, -1, -2], [-4, 0, -3], [-3, 2.5, -3], [-6, 4.8, -4]],
++      0.045
++    );
++
++    // Drifting particles
++    const count = small ? 60 : 140;
++    const positions = new Float32Array(count * 3);
++    for (let i = 0; i < count; i++) {
++      positions[i * 3] = (Math.random() - 0.5) * 26;
++      positions[i * 3 + 1] = (Math.random() - 0.5) * 18;
++      positions[i * 3 + 2] = -6 + Math.random() * 8;
++    }
++    const particleGeo = new THREE.BufferGeometry();
++    particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
++    const particleMat = new THREE.PointsMaterial({
++      color: 0xa67be6,
++      size: 0.07,
++      transparent: true,
++      opacity: 0.7,
++      depthWrite: false,
++    });
++    const particles = new THREE.Points(particleGeo, particleMat);
++    world.add(particles);
++    disposables.push(particleGeo, particleMat);
++
++    // Interaction state
++    const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
++    let scrollCurrent = 0;
++    let scrollTarget = 0;
++
++    const readScroll = () => {
++      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
++      scrollTarget = Math.min(1, Math.max(0, window.scrollY / max));
++    };
++    const onPointer = (e: PointerEvent) => {
++      mouse.tx = (e.clientX / window.innerWidth) * 2 - 1;
++      mouse.ty = (e.clientY / window.innerHeight) * 2 - 1;
++    };
++    const fit = () => {
++      const w = window.innerWidth;
++      const h = window.innerHeight;
++      renderer.setSize(w, h);
++      camera.aspect = w / h;
++      // keep the composition inside narrow screens
++      const s = Math.min(1, camera.aspect / 1.4);
++      world.scale.setScalar(Math.max(0.55, s));
++      camera.updateProjectionMatrix();
++    };
++    fit();
++    readScroll();
++
++    const clock = new THREE.Clock();
++    let raf = 0;
++
++    const frame = () => {
++      const t = clock.getElapsedTime();
++
++      mouse.x += (mouse.tx - mouse.x) * 0.05;
++      mouse.y += (mouse.ty - mouse.y) * 0.05;
++      scrollCurrent += (scrollTarget - scrollCurrent) * 0.06;
++
++      floaters.forEach((f) => {
++        f.mesh.position.y = f.base.y + Math.sin(t * f.speed + f.phase) * f.amp;
++        f.mesh.position.x = f.base.x + Math.cos(t * f.speed * 0.7 + f.phase) * f.amp * 0.4;
++        f.mesh.rotation.x += f.spin.x * 0.01;
++        f.mesh.rotation.y += f.spin.y * 0.01;
++        f.mesh.rotation.z += f.spin.z * 0.01;
++      });
++      cableA.rotation.z = Math.sin(t * 0.3) * 0.03;
++      cableB.rotation.z = Math.cos(t * 0.25) * 0.03;
++      particles.rotation.y = t * 0.02;
++      particles.position.y = Math.sin(t * 0.2) * 0.3;
++
++      // scroll: the whole composition turns and drifts as the page moves
++      world.position.y = scrollCurrent * 6;
++      world.rotation.y = scrollCurrent * Math.PI * 1.1 + mouse.x * 0.18;
++      world.rotation.x = mouse.y * 0.1;
++      camera.position.x = mouse.x * 0.7;
++      camera.position.y = -mouse.y * 0.4;
++      camera.lookAt(0, 0, 0);
++
++      renderer.render(scene, camera);
++      raf = requestAnimationFrame(frame);
++    };
++
++    const onResize = () => {
++      fit();
++      readScroll();
++      if (reduceMotion) renderer.render(scene, camera);
++    };
++
++    window.addEventListener('resize', onResize);
++    if (reduceMotion) {
++      renderer.render(scene, camera); // a single still frame
++    } else {
++      window.addEventListener('scroll', readScroll, { passive: true });
++      window.addEventListener('pointermove', onPointer, { passive: true });
++      raf = requestAnimationFrame(frame);
++    }
++
++    return () => {
++      cancelAnimationFrame(raf);
++      window.removeEventListener('resize', onResize);
++      window.removeEventListener('scroll', readScroll);
++      window.removeEventListener('pointermove', onPointer);
++      disposables.forEach((d) => d.dispose());
++      renderer.dispose();
++      if (renderer.domElement.parentNode === mount) mount.removeChild(renderer.domElement);
++    };
++  }, []);
++
++  // ───────────── 3D card tilt ─────────────
++  useEffect(() => {
++    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
++    const touchOnly = window.matchMedia('(hover: none)').matches;
++    if (reduceMotion || touchOnly) return;
++
++    const selector = '.service-card, .achievement-card, .founder-card, [data-tilt]';
++    const settle = 'transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.3s, border-color 0.3s, box-shadow 0.3s';
++    const follow = 'transform 0.08s ease-out, background 0.3s, border-color 0.3s, box-shadow 0.3s';
++    let current: HTMLElement | null = null;
++    let raf = 0;
++
++    const reset = (el: HTMLElement) => {
++      el.style.transition = settle;
++      el.style.transform = '';
++    };
++
++    const onMove = (e: PointerEvent) => {
++      const target = (e.target as Element | null)?.closest?.(selector) as HTMLElement | null;
++      if (current && current !== target) reset(current);
++      current = target;
++      if (!target) return;
++      cancelAnimationFrame(raf);
++      raf = requestAnimationFrame(() => {
++        const r = target.getBoundingClientRect();
++        const px = (e.clientX - r.left) / r.width - 0.5;
++        const py = (e.clientY - r.top) / r.height - 0.5;
++        target.style.transition = follow;
++        target.style.transform =
++          `perspective(900px) rotateX(${(-py * 10).toFixed(2)}deg) rotateY(${(px * 12).toFixed(2)}deg) translateZ(14px)`;
++      });
++    };
++    const onLeaveWindow = () => {
++      if (current) reset(current);
++      current = null;
++    };
++
++    document.addEventListener('pointermove', onMove, { passive: true });
++    document.documentElement.addEventListener('pointerleave', onLeaveWindow);
++    return () => {
++      cancelAnimationFrame(raf);
++      document.removeEventListener('pointermove', onMove);
++      document.documentElement.removeEventListener('pointerleave', onLeaveWindow);
++      if (current) reset(current);
++    };
++  }, []);
++
++  return (
++    <div
++      ref={mountRef}
++      aria-hidden="true"
++      style={{ position: 'fixed', inset: 0, zIndex: 0, pointerEvents: 'none' }}
++    />
++  );
++}
+diff --git a/src/styles/tailwind.css b/src/styles/tailwind.css
+index 489d9dd..0edec7a 100644
+--- a/src/styles/tailwind.css
++++ b/src/styles/tailwind.css
+@@ -99,23 +99,23 @@ h1, h2, h3 {
+ }
+ 
+ @keyframes fadeInUp {
+-  from { opacity: 0; transform: translateY(32px); }
+-  to { opacity: 1; transform: translateY(0); }
++  from { opacity: 0; transform: perspective(1000px) translate3d(0, 40px, -80px) rotateX(16deg); }
++  to { opacity: 1; }
+ }
+ 
+ @keyframes fadeInLeft {
+-  from { opacity: 0; transform: translateX(-32px); }
+-  to { opacity: 1; transform: translateX(0); }
++  from { opacity: 0; transform: perspective(1000px) translate3d(-50px, 0, -80px) rotateY(18deg); }
++  to { opacity: 1; }
+ }
+ 
+ @keyframes fadeInRight {
+-  from { opacity: 0; transform: translateX(32px); }
+-  to { opacity: 1; transform: translateX(0); }
++  from { opacity: 0; transform: perspective(1000px) translate3d(50px, 0, -80px) rotateY(-18deg); }
++  to { opacity: 1; }
+ }
+ 
+ @keyframes scaleIn {
+-  from { opacity: 0; transform: scale(0.92); }
+-  to { opacity: 1; transform: scale(1); }
++  from { opacity: 0; transform: perspective(1000px) translate3d(0, 24px, -120px) rotateX(14deg) scale(0.92); }
++  to { opacity: 1; }
+ }
+ 
+ @keyframes pingOnce {
+@@ -568,35 +568,7 @@ body {
+   background-attachment: fixed;
+ }
+ 
+-/* glossy lilac cables sweeping across every page */
+-body::before {
+-  content: '';
+-  position: fixed;
+-  inset: 0;
+-  z-index: 0;
+-  pointer-events: none;
+-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='none' fill='none' stroke-linecap='round'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23FFFFFF'/%3E%3Cstop offset='0.5' stop-color='%23B58BF0'/%3E%3Cstop offset='1' stop-color='%23FFFFFF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M860 150C1040 110 1160 130 1280 120' stroke='url(%23g)' stroke-width='3'/%3E%3Cpath d='M1020 230C1180 190 1330 280 1250 400C1180 520 1130 600 1250 640C1330 665 1400 560 1500 470' stroke='%23B58BF0' stroke-width='3' stroke-opacity='0.8'/%3E%3Cpath d='M1180 -20C1330 60 1440 150 1480 240' stroke='%23B58BF0' stroke-width='3' stroke-opacity='0.7'/%3E%3Cpath d='M1480 420C1300 640 1100 780 880 800' stroke='%23C9A6F5' stroke-width='3' stroke-opacity='0.75'/%3E%3C/svg%3E");
+-  background-size: 100% 100%;
+-  background-repeat: no-repeat;
+-}
+-
+-/* frosted lilac glass shapes, like the 3D forms in the reference */
+-body::after {
+-  content: '';
+-  position: fixed;
+-  right: 8vw;
+-  bottom: -12vh;
+-  width: 30vw;
+-  height: 30vw;
+-  max-width: 460px;
+-  max-height: 460px;
+-  border-radius: 50%;
+-  z-index: 0;
+-  pointer-events: none;
+-  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.55), rgba(166, 123, 230, 0.35) 60%, rgba(166, 123, 230, 0.12));
+-  border: 1px solid rgba(138, 87, 214, 0.25);
+-  opacity: 0.55;
+-}
++/* the cables and glass shapes are now a real 3D scene (see Scene3D.tsx) */
+ 
+ /* sections show the page gradient instead of flat fills */
+ section {
+@@ -766,3 +738,26 @@ header nav .nav-link {
+   font-size: 0.9rem !important;
+   padding: 8px 13px !important;
+ }
++
++/* 3D depth for cards: they tilt toward the pointer (Scene3D.tsx) and lift off the page */
++.service-card,
++.achievement-card,
++.founder-card {
++  transform-style: preserve-3d;
++  will-change: transform;
++}
++
++.service-card:hover,
++.achievement-card:hover,
++.founder-card:hover {
++  box-shadow: 0 30px 60px rgba(90, 70, 150, 0.28);
++}
++
++@media (prefers-reduced-motion: reduce) {
++  .animate-fade-up,
++  .animate-fade-left,
++  .animate-fade-right,
++  .animate-scale-in {
++    animation-duration: 0.01ms;
++  }
++}
+-- 
+2.43.0
+
